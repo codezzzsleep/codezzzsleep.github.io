@@ -96,12 +96,12 @@
         <a href="#act-2" class="group p-5 hover:bg-subtle/50 transition-colors sm:border-l sm:border-hairline lg:border-l-0">
           <p class="font-mono text-[11px] text-cobalt">ACT 02</p>
           <p class="mt-2 text-[15px] font-semibold text-ink group-hover:text-cobalt transition-colors" data-i18n="map.a2Title">AI Native OS 生态</p>
-          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a2Sub">OnCue · GOSIM 2026 一等奖</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a2Sub">OnCue · GOSIM 2026 一等奖 · ANOLISA</p>
         </a>
         <a href="#act-3" class="group p-5 hover:bg-subtle/50 transition-colors sm:border-t sm:border-hairline lg:border-t-0">
           <p class="font-mono text-[11px] text-cobalt">ACT 03</p>
           <p class="mt-2 text-[15px] font-semibold text-ink group-hover:text-cobalt transition-colors" data-i18n="map.a3Title">Personal Agent 共建</p>
-          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a3Sub">WebDCC · Project Memory · SoduWork · ANOLISA</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a3Sub">WebDCC · Project Memory · SoduWork</p>
         </a>
         <a href="#act-4" class="group p-5 hover:bg-subtle/50 transition-colors sm:border-t sm:border-l sm:border-hairline lg:border-t-0 lg:border-l-0 last:rounded-b-2xl lg:last:rounded-r-2xl lg:last:rounded-bl-none">
           <p class="font-mono text-[11px] text-cobalt">ACT 04</p>
@@ -145,13 +145,37 @@
           <div class="hidden md:flex absolute -left-10 top-1.5 h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface font-mono text-[10px] font-semibold text-ink">02</div>
           <div class="max-w-3xl">
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act2.kicker">STAGE 02 · AI NATIVE OS 生态</p>
-            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act2.title">当 AI Native OS 生态兴起，我深度参与共建了应用层。</h3>
+            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act2.title">AI Native OS 生态兴起时，我在应用层和系统层都留下了真实的贡献。</h3>
             <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act2.story">
-              随着 AI Native OS 概念快速升温，国内 OctoSense 团队研发了基于 Rust 的 AI Native OS 与 Rinx 宿主环境。我深度参与完善相关应用与验证生态，围绕「人在群聊开口之前如何安全借力 Agent」这一高频痛点，打造了 <strong class="font-medium text-ink">OnCue · 群聊试映室</strong>——助手写措辞、程序核对事实、人确认发送，获得深圳 GOSIM 2026 智能体应用一等奖（MiniMax 意创万象大奖）。
+              OctoSense 团队用 Rust 构建了 AI Native OS 与 Rinx 宿主环境，这是国内最早把 Agent 运行时做成操作系统的尝试之一。我在应用层打造了 <strong class="font-medium text-ink">OnCue · 群聊试映室</strong>——解决「人在群聊开口前如何安全借力 Agent」这一高频痛点：助手起草措辞，程序核查事实，人确认后发送，获得深圳 GOSIM 2026 智能体应用一等奖（MiniMax 意创万象大奖）。与此同时，我也在 <strong class="font-medium text-ink">ANOLISA</strong> 这个 Agentic OS 的 runtime 基础层持续提交补丁，从应用到系统，都有实质投入。
             </p>
           </div>
 
           <div class="mt-6" id="slot-act-2"></div>
+
+          <div class="mt-6 flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cobalt">AGENTIC OS RUNTIME · CO-BUILD</span>
+                <span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">★ 703 · 13 Merged PRs</span>
+              </div>
+              <h4 class="mt-4 text-[21px] font-semibold tracking-tight text-ink">ANOLISA</h4>
+              <p class="mt-2 text-[14px] leading-[1.75] text-muted" data-i18n="act2.anoDesc">
+                ANOLISA 是 Agentic OS 的 runtime 基础层，负责安全隔离、运行时可观测性与 Tokenless 响应压缩。我在 memory、skillfs、sight、sec-core、ckpt 等核心模块提交了 13 个合并补丁，主要解决系统状态在异常路径下的一致性问题。
+              </p>
+              <div class="mt-5 space-y-2 border-t border-hairline pt-4 font-mono text-[11.5px] text-muted">
+                <div class="flex items-center justify-between gap-2"><a href="https://github.com/agentic-os-org/ANOLISA/pull/11038" class="hover:text-cobalt">PR #11038 · Memory Edit Outcomes</a><span class="text-emerald-700">Merged</span></div>
+                <div class="flex items-center justify-between gap-2"><a href="https://github.com/agentic-os-org/ANOLISA/pull/11015" class="hover:text-cobalt">PR #11015 · SkillFS Scan Index</a><span class="text-emerald-700">Merged</span></div>
+                <div class="flex items-center justify-between"><span>PR #10993 · Sight Interruption Recovery</span><span class="text-emerald-700">Merged</span></div>
+                <div class="flex items-center justify-between"><span>PR #10908 · Sec-Core Listener Test</span><span class="text-emerald-700">Merged</span></div>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline">
+              <a href="https://github.com/agentic-os-org/ANOLISA/pulls?q=is%3Apr+author%3Acodezzzsleep+is%3Amerged" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-cobalt transition-colors" data-i18n="act2.anoLink">
+                查看全部已合并 PR <span>↗</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         <!-- ACT 03: Personal Agent & Open Source -->
@@ -159,9 +183,9 @@
           <div class="hidden md:flex absolute -left-10 top-1.5 h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface font-mono text-[10px] font-semibold text-ink">03</div>
           <div class="max-w-3xl">
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act3.kicker">STAGE 03 · PERSONAL AGENT 与开源共建</p>
-            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act3.title">Personal Agent 成为日常后，我造自己的工作台，也在高星社区里修真实问题。</h3>
+            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act3.title">Personal Agent 成为日常后，我造了自己的工具，也在开源社区里解决真实的工程问题。</h3>
             <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act3.story">
-              随着 Personal Agent 进入日常工程，我开源了统一网页工作台 <strong class="font-medium text-ink">WebDCC</strong>，保留 DeepSeek Harness、Codex 与 Claude Code 的原生交互。我也开发了 <strong class="font-medium text-ink">Project Memory Skill</strong>，让 Agent 能在换会话后恢复多项目工作。作为外部贡献者，我在工具层引擎 <strong class="font-medium text-ink">SoduWork</strong> 累计合并 39 个 PR，也在 Agentic OS 基础层 <strong class="font-medium text-ink">ANOLISA</strong> 的 memory、skillfs、sight 等核心模块完成了 13 个合并——从应用工具到 OS runtime，两个层次的开源投入，共同印证了我对 Agentic 方向的持续关注。
+              随着 Personal Agent 进入日常工程，我开源了统一网页工作台 <strong class="font-medium text-ink">WebDCC</strong>，保留 DeepSeek Harness、Codex 与 Claude Code 的原生交互。我也开发了 <strong class="font-medium text-ink">Project Memory Skill</strong>，让 Agent 跨会话恢复多项目工作。作为外部贡献者，我在 <strong class="font-medium text-ink">SoduWork</strong>（9.5k+ ★）合并了 39 个 PR，覆盖离线权限回归、队列会话状态、执行元数据一致性与桌面端环境修复。
             </p>
           </div>
 
@@ -175,7 +199,7 @@
                 </div>
                 <h4 class="mt-4 text-[21px] font-semibold tracking-tight text-ink">SoduWork</h4>
                 <p class="mt-2 text-[14px] leading-[1.75] text-muted" data-i18n="act3.soduDesc">
-                  面向多 Harness、多智能体团队协作的开源 AI Native 引擎。持续围绕真实工程边界提交补丁：离线质量门禁中的权限回归测试、云端队列会话状态隔离、本地执行元数据一致性、IPv6 预览与桌面端环境修复。
+                  面向多 Harness、多智能体团队协作的开源 AI Native 引擎。我的补丁覆盖离线质量门禁中的权限回归测试、云端队列会话状态隔离、本地执行元数据一致性、IPv6 预览与桌面端环境修复。
                 </p>
                 <div class="mt-5 space-y-2 border-t border-hairline pt-4 font-mono text-[11.5px] text-muted">
                   <div class="flex items-center justify-between gap-2"><a href="https://github.com/mdiri-ai/SoduWork/pull/1565" class="hover:text-cobalt">PR #1565 · Runner Usage Summaries</a><span class="text-emerald-700">Merged</span></div>
@@ -192,42 +216,15 @@
             </div>
           </div>
 
-          <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-cobalt">AGENTIC OS RUNTIME · CO-BUILD</span>
-                  <span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">★ 703 · 13 Merged PRs</span>
-                </div>
-                <h4 class="mt-4 text-[21px] font-semibold tracking-tight text-ink">ANOLISA</h4>
-                <p class="mt-2 text-[14px] leading-[1.75] text-muted" data-i18n="act3.anoDesc">
-                  Agentic OS 的基础层：runtime、安全、可观测性与 Tokenless 响应压缩。我的合并补丁覆盖 memory、skillfs、sight、sec-core、ckpt 等核心模块，聚焦系统状态一致性与异常路径健壮性。
-                </p>
-                <div class="mt-5 space-y-2 border-t border-hairline pt-4 font-mono text-[11.5px] text-muted">
-                  <div class="flex items-center justify-between gap-2"><a href="https://github.com/agentic-os-org/ANOLISA/pull/11038" class="hover:text-cobalt">PR #11038 · Memory Edit Outcomes</a><span class="text-emerald-700">Merged</span></div>
-                  <div class="flex items-center justify-between gap-2"><a href="https://github.com/agentic-os-org/ANOLISA/pull/11015" class="hover:text-cobalt">PR #11015 · SkillFS Scan Index</a><span class="text-emerald-700">Merged</span></div>
-                  <div class="flex items-center justify-between"><span>PR #10993 · Sight Interruption Recovery</span><span class="text-emerald-700">Merged</span></div>
-                  <div class="flex items-center justify-between"><span>PR #10908 · Sec-Core Listener Test</span><span class="text-emerald-700">Merged</span></div>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-hairline">
-                <a href="https://github.com/agentic-os-org/ANOLISA/pulls?q=is%3Apr+author%3Acodezzzsleep+is%3Amerged" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-cobalt transition-colors" data-i18n="act3.anoLink">
-                  查看全部已合并 PR <span>↗</span>
-                </a>
-              </div>
+          <a id="personal-memory" href="https://github.com/codezzzsleep/project-memory-skill" target="_blank" rel="noopener noreferrer" aria-labelledby="personal-memory-title" aria-describedby="personal-memory-description" class="story-card group mt-6 flex scroll-mt-24 flex-col rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-3">
+              <h4 id="personal-memory-title" class="text-[21px] font-semibold text-ink group-hover:text-cobalt transition-colors">Project Memory Skill</h4>
+              <span class="text-faint group-hover:text-ink transition-colors" aria-hidden="true">↗</span>
             </div>
-
-            <a href="https://github.com/codezzzsleep/project-memory-skill" target="_blank" rel="noopener noreferrer" class="story-card group flex scroll-mt-24 flex-col rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-cobalt">AGENT SKILL · OPEN SOURCE</span>
-                <span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">Personal Infrastructure</span>
-              </div>
-              <h4 class="mt-4 text-[21px] font-semibold tracking-tight text-ink group-hover:text-cobalt transition-colors">Project Memory Skill</h4>
-              <p class="mt-2 text-[14px] leading-[1.75] text-muted" data-i18n="act3.memoryDesc">
-                个人偏好、项目索引和项目记忆分层保存。换会话时只加载选定项目的记忆和账本，核对 Git、运行中的进程和已有作业，再从已确认的进度继续。
-              </p>
-            </a>
-          </div>
+            <p id="personal-memory-description" class="mt-2 max-w-3xl text-[14px] leading-[1.75] text-muted" data-i18n="act3.memoryDesc">
+              个人偏好、项目索引和项目记忆分层保存。换会话时只加载选定项目的记忆和账本，核对 Git、运行中的进程和已有作业，再从已确认的进度继续。
+            </p>
+          </a>
         </div>
 
         <!-- ACT 04: Next Frontier — AI4Science, Embodied & Voice-first OS -->
@@ -237,7 +234,7 @@
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act4.kicker">STAGE 04 · 面向未来的下一步</p>
             <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act4.title">把 Agent 推向科学、具身物理世界，与 Voice-first 空间交互。</h3>
             <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act4.story">
-              沿着这条主线继续往前，我未来聚焦两个方向：一是 <strong class="font-medium text-ink">AI Agent for Science 在具身智能中的应用</strong>，让智能体结合数值规划与物理仿真，在真实空间里先推演、再行动；二是 <strong class="font-medium text-ink">Voice-first OS 在空间感知计算与智能穿戴设备中的交互</strong>。在第一个方向上，我已经交出了两块先行拼图：
+              沿着这条主线，我在两个方向上都已落地——一是 <strong class="font-medium text-ink">AI Agent for Science 在具身智能中的应用</strong>，让智能体结合数值规划与物理仿真，在真实空间里先推演、再行动；二是 <strong class="font-medium text-ink">Voice-first OS 在空间感知计算与智能穿戴设备中的交互</strong>。第一个方向上，两件作品已经公开验证：
             </p>
           </div>
 
@@ -273,20 +270,20 @@
         </div>
 
         <p class="mt-4 max-w-3xl text-[15px] leading-[1.8] text-muted" data-i18n="res.intro">
-          研究探索关注 AI Agent for Science 在具身智能中的应用，以及 Voice-first OS、空间感知计算与智能穿戴的交互方式。围绕论文阅读和研究交流，持续完善可复用的工作流工具。
+          我关注 AI Agent for Science 在具身智能中的应用，以及 Voice-first OS 与空间感知计算的交互方式。读论文、做研究交流之外，也在持续打磨可复用的工作流工具。
         </p>
 
         <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <article class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
             <p class="font-mono text-[11px] text-faint" data-i18n="res.direction">RESEARCH DIRECTION</p>
             <h3 class="mt-3 text-[17px] font-semibold text-ink" data-i18n="res.scienceTitle">AI Agent for Science × 具身智能</h3>
-            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.science">探索智能体如何结合数值规划与物理仿真，在行动前评估空间假设与行为。</p>
+            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.science">我想知道智能体能不能在行动前真正「推演」一遍——把数值规划和物理仿真接在一起，让空间假设可以被验证，而不只是被猜测。</p>
           </article>
 
           <article class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
             <p class="font-mono text-[11px] text-faint" data-i18n="res.direction">RESEARCH DIRECTION</p>
             <h3 class="mt-3 text-[17px] font-semibold text-ink" data-i18n="res.voiceTitle">Voice-first OS × 空间交互</h3>
-            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.voice">探索语音与空间上下文在智能穿戴设备中的交互方式，让智能体参与日常感知与协作。</p>
+            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.voice">当 Agent 离开屏幕，语音和空间上下文会变成什么样的界面？我在穿戴设备与空间计算的结合上一直在想这个问题。</p>
           </article>
 
           <a href="https://github.com/codezzzsleep/research-ppt-skill" target="_blank" rel="noopener noreferrer" class="story-card group rounded-2xl border border-hairline bg-surface p-5 sm:p-6 sm:col-span-2">
@@ -397,10 +394,9 @@
           'map.a1Title': '垂直任务 Harness',
           'map.a1Sub': 'MinerU Data Agent · MDIC 三等奖',
           'map.a2Title': 'AI Native OS 生态',
-          'map.a2Sub': 'OnCue · GOSIM 2026 一等奖',
+          'map.a2Sub': 'OnCue · GOSIM 2026 一等奖 · ANOLISA',
           'map.a3Title': 'Personal Agent 共建',
-          'map.a3Sub': 'WebDCC · Project Memory · SoduWork · ANOLISA',
-          'map.a4Title': '科学、具身与下一代 OS',
+          'map.a3Sub': 'WebDCC · Project Memory · SoduWork',
           'map.a4Sub': 'BeforeStep 全球 Top 50 · Agentic Observer',
           'eng.heading': 'AI Agent 工程主线',
           'eng.hint': '只收录主线上的关键节点 · 点击作品可查看完整细节',
@@ -408,29 +404,29 @@
           'act1.title': '先解决垂直领域最真实的问题：上下文组织与可溯源信息获取。',
           'act1.story': '进入 AI Agent 领域的第一步，我聚焦在垂直任务的 Harness 设计——模型如何组织任务上下文、按需调用工具获取外部资料，并让交付出来的每一条数据都能追回原文、经得起复核。基于 MinerU，我打造了面向垂直文本解析的 <strong class="font-medium text-ink">MinerU Data Agent</strong>，在 MDIC 2026 智能进化·Agent 能力评测赛道获得三等奖。',
           'act2.kicker': 'STAGE 02 · AI NATIVE OS 生态',
-          'act2.title': '当 AI Native OS 生态兴起，我深度参与共建了应用层。',
-          'act2.story': '随着 AI Native OS 概念快速升温，国内 OctoSense 团队研发了基于 Rust 的 AI Native OS 与 Rinx 宿主环境。我深度参与完善相关应用与验证生态，围绕「人在群聊开口之前如何安全借力 Agent」这一高频痛点，打造了 <strong class="font-medium text-ink">OnCue · 群聊试映室</strong>——助手写措辞、程序核对事实、人确认发送，获得深圳 GOSIM 2026 智能体应用一等奖（MiniMax 意创万象大奖）。',
+          'act2.title': 'AI Native OS 生态兴起时，我在应用层和系统层都留下了真实的贡献。',
+          'act2.story': 'OctoSense 团队用 Rust 构建了 AI Native OS 与 Rinx 宿主环境，这是国内最早把 Agent 运行时做成操作系统的尝试之一。我在应用层打造了 <strong class="font-medium text-ink">OnCue · 群聊试映室</strong>——解决「人在群聊开口前如何安全借力 Agent」这一高频痛点：助手起草措辞，程序核查事实，人确认后发送，获得深圳 GOSIM 2026 智能体应用一等奖（MiniMax 意创万象大奖）。与此同时，我也在 <strong class="font-medium text-ink">ANOLISA</strong> 这个 Agentic OS 的 runtime 基础层持续提交补丁，从应用到系统，都有实质投入。',
+          'act2.anoDesc': 'ANOLISA 是 Agentic OS 的 runtime 基础层，负责安全隔离、运行时可观测性与 Tokenless 响应压缩。我在 memory、skillfs、sight、sec-core、ckpt 等核心模块提交了 13 个合并补丁，主要解决系统状态在异常路径下的一致性问题。',
+          'act2.anoLink': '查看全部已合并 PR <span>↗</span>',
           'act3.kicker': 'STAGE 03 · PERSONAL AGENT 与开源共建',
           'act3.title': 'Personal Agent 成为日常后，我造自己的工作台，也在高星社区里修真实问题。',
-          'act3.story': '随着 Personal Agent 进入日常工程，我开源了统一网页工作台 <strong class="font-medium text-ink">WebDCC</strong>，保留 DeepSeek Harness、Codex 与 Claude Code 的原生交互。我也开发了 <strong class="font-medium text-ink">Project Memory Skill</strong>，让 Agent 能在换会话后恢复多项目工作。作为外部贡献者，我在工具层引擎 <strong class="font-medium text-ink">SoduWork</strong> 累计合并 39 个 PR，也在 Agentic OS 基础层 <strong class="font-medium text-ink">ANOLISA</strong> 的 memory、skillfs、sight 等核心模块完成了 13 个合并——从应用工具到 OS runtime，两个层次的开源投入，共同印证了我对 Agentic 方向的持续关注。',
+          'act3.story': '随着 Personal Agent 进入日常工程，我开源了统一网页工作台 <strong class="font-medium text-ink">WebDCC</strong>，保留 DeepSeek Harness、Codex 与 Claude Code 的原生交互。我也开发了 <strong class="font-medium text-ink">Project Memory Skill</strong>，让 Agent 跨会话恢复多项目工作。作为外部贡献者，我在 <strong class="font-medium text-ink">SoduWork</strong>（9.5k+ ★）合并了 39 个 PR，覆盖离线权限回归、队列会话状态、执行元数据一致性与桌面端环境修复。',
           'act3.memoryDesc': '个人偏好、项目索引和项目记忆分层保存。换会话时只加载选定项目的记忆和账本，核对 Git、运行中的进程和已有作业，再从已确认的进度继续。',
           'act3.soduDesc': '面向多 Harness、多智能体团队协作的开源 AI Native 引擎。持续围绕真实工程边界提交补丁：离线质量门禁中的权限回归测试、云端队列会话状态隔离、本地执行元数据一致性、IPv6 预览与桌面端环境修复。',
           'act3.soduLink': '查看全部已合并 PR <span>↗</span>',
-          'act3.anoDesc': 'Agentic OS 的基础层：runtime、安全、可观测性与 Tokenless 响应压缩。我的合并补丁覆盖 memory、skillfs、sight、sec-core、ckpt 等核心模块，聚焦系统状态一致性与异常路径健壮性。',
-          'act3.anoLink': '查看全部已合并 PR <span>↗</span>',
           'act4.kicker': 'STAGE 04 · 面向未来的下一步',
           'act4.title': '把 Agent 推向科学、具身物理世界，与 Voice-first 空间交互。',
-          'act4.story': '沿着这条主线继续往前，我未来聚焦两个方向：一是 <strong class="font-medium text-ink">AI Agent for Science 在具身智能中的应用</strong>，让智能体结合数值规划与物理仿真，在真实空间里先推演、再行动；二是 <strong class="font-medium text-ink">Voice-first OS 在空间感知计算与智能穿戴设备中的交互</strong>。在第一个方向上，我已经交出了两块先行拼图：',
+          'act4.story': '沿着这条主线，我在两个方向上都已落地——一是 <strong class="font-medium text-ink">AI Agent for Science 在具身智能中的应用</strong>，让智能体结合数值规划与物理仿真，在真实空间里先推演、再行动；二是 <strong class="font-medium text-ink">Voice-first OS 在空间感知计算与智能穿戴设备中的交互</strong>。第一个方向上，两件作品已经公开验证：',
           'act4.voiceTitle': 'Voice-first OS × 空间感知计算 × 智能穿戴设备',
           'act4.voiceDesc': '当 Agent 从屏幕窗口中走出来，语音与空间上下文将成为第一交互界面。这是我接下来持续研究与原型验证的重点方向。',
           'res.heading': 'Research · 方向与工作流',
           'res.sub': 'AI Agent for Science · 具身智能 · Voice-first OS',
-          'res.intro': '研究探索关注 AI Agent for Science 在具身智能中的应用，以及 Voice-first OS、空间感知计算与智能穿戴的交互方式。围绕论文阅读和研究交流，持续完善可复用的工作流工具。',
+          'res.intro': '我关注 AI Agent for Science 在具身智能中的应用，以及 Voice-first OS 与空间感知计算的交互方式。读论文、做研究交流之外，也在持续打磨可复用的工作流工具。',
           'res.direction': 'RESEARCH DIRECTION',
           'res.scienceTitle': 'AI Agent for Science × 具身智能',
-          'res.science': '探索智能体如何结合数值规划与物理仿真，在行动前评估空间假设与行为。',
+          'res.science': '我想知道智能体能不能在行动前真正「推演」一遍——把数值规划和物理仿真接在一起，让空间假设可以被验证，而不只是被猜测。',
           'res.voiceTitle': 'Voice-first OS × 空间交互',
-          'res.voice': '探索语音与空间上下文在智能穿戴设备中的交互方式，让智能体参与日常感知与协作。',
+          'res.voice': '当 Agent 离开屏幕，语音和空间上下文会变成什么样的界面？我在穿戴设备与空间计算的结合上一直在想这个问题。',
           'res.ppt': '将论文 PDF 自动整理为可编辑组会汇报 .pptx 的开源 Agent Skill：版式交给代码、内容交给模型、每个数字通过数据账本溯源到原文。',
           'connect.heading': '如果这条主线里的某件事打动了你，欢迎聊聊。',
           'connect.desc': '无论是 Agent Harness、AI Native OS、AI4Science 具身仿真还是开源合作，都可以直接联系我。',
@@ -456,9 +452,9 @@
           'map.a1Title': 'Vertical Harness',
           'map.a1Sub': 'MinerU Data Agent · MDIC 3rd Prize',
           'map.a2Title': 'AI Native OS',
-          'map.a2Sub': 'OnCue · GOSIM 2026 1st Prize',
+          'map.a2Sub': 'OnCue · GOSIM 2026 1st Prize · ANOLISA',
           'map.a3Title': 'Personal Agent & OSS',
-          'map.a3Sub': 'WebDCC · Project Memory · SoduWork · ANOLISA',
+          'map.a3Sub': 'WebDCC · Project Memory · SoduWork',
           'map.a4Sub': 'BeforeStep Global Top 50 · Agentic Observer',
           'eng.heading': 'The AI Agent Engineering Thread',
           'eng.hint': 'Only milestone works that belong to the thread · Click any card to inspect',
@@ -466,29 +462,29 @@
           'act1.title': 'Start with the hardest vertical problem: context curation and verifiable provenance.',
           'act1.story': 'My entry into AI Agents focused on vertical harness engineering—how an agent organizes context, retrieves external documents on demand, and delivers traceable, verifiable outputs. Built on MinerU, <strong class="font-medium text-ink">MinerU Data Agent</strong> won 3rd Prize in the MDIC 2026 Agent Capability Track.',
           'act2.kicker': 'STAGE 02 · AI NATIVE OS ECOSYSTEM',
-          'act2.title': 'As AI Native OS emerged, I built applications and tooling at the ecosystem level.',
-          'act2.story': 'With the rise of AI Native OS and OctoSense’s Rust-based OS / Rinx runtime, I contributed to its application ecosystem by building <strong class="font-medium text-ink">OnCue</strong>—a group-chat rehearsal room where the LLM drafts, code verifies facts, and humans approve before sending. It won 1st Prize at GOSIM 2026 Agentic App Hackathon.',
+          'act2.title': 'As AI Native OS emerged, I contributed at both the application layer and the runtime foundation.',
+          'act2.story': 'With the rise of AI Native OS and OctoSense’s Rust-based Rinx runtime, I built <strong class="font-medium text-ink">OnCue</strong> at the application layer—a group-chat rehearsal room where the LLM drafts, code verifies facts, and humans approve before sending, winning 1st Prize at GOSIM 2026 (MiniMax Grand Award). At the same time, I kept patching <strong class="font-medium text-ink">ANOLISA</strong>, the runtime foundation of an Agentic OS, with real fixes across its core modules.',
+          'act2.anoDesc': 'ANOLISA is the runtime foundation of an Agentic OS—security isolation, runtime observability, and Tokenless response compression. My 13 merged patches span the memory, skillfs, sight, sec-core, and ckpt modules, focusing on system state consistency in failure paths.',
+          'act2.anoLink': 'View All Merged PRs <span>↗</span>',
           'act3.kicker': 'STAGE 03 · PERSONAL AGENT & OPEN SOURCE',
           'act3.title': 'When personal agents went mainstream, I built my own workspace and shipped fixes upstream.',
-          'act3.story': 'As personal agents became part of my daily work, I built <strong class="font-medium text-ink">WebDCC</strong> to work with DeepSeek Harness, Codex, and Claude Code through their native interfaces. I built <strong class="font-medium text-ink">Project Memory Skill</strong> so agents can resume work across projects and sessions. As an external contributor, I have 39 merged PRs in <strong class="font-medium text-ink">SoduWork</strong> (the multi-harness team engine) and 13 in <strong class="font-medium text-ink">ANOLISA</strong> across its memory, skillfs, and sight core modules—from application tooling down to the OS runtime, two layers of sustained open-source investment in the Agentic stack.',
+          'act3.story': 'As personal agents became part of my daily workflow, I built <strong class="font-medium text-ink">WebDCC</strong>—a self-hosted workspace keeping DeepSeek Harness, Codex, and Claude Code in their native interfaces. I also built <strong class="font-medium text-ink">Project Memory Skill</strong> so agents can resume multi-project work across sessions. As an external contributor, I have 39 merged PRs in <strong class="font-medium text-ink">SoduWork</strong> (9.5k+ ★), covering offline permission regression, queued session isolation, execution metadata consistency, and desktop packaging.',
           'act3.memoryDesc': 'Keep personal preferences, the project index, and project memory in separate layers. Load the selected project and its job ledger on resume, then recheck Git, running processes, and existing jobs before continuing.',
           'act3.soduDesc': 'An open-source AI-native multi-harness team engine. My upstream fixes cover offline permission regression gates, queued session state isolation, execution metadata consistency, IPv6 cloud previews, and desktop packaging.',
           'act3.soduLink': 'View All Merged PRs <span>↗</span>',
-          'act3.anoDesc': 'The runtime foundation of an Agentic OS—security, observability, and Tokenless response compression. My merged patches span the memory, skillfs, sight, sec-core, and ckpt core modules, targeting state consistency and failure-path resilience.',
-          'act3.anoLink': 'View All Merged PRs <span>↗</span>',
           'act4.kicker': 'STAGE 04 · LOOKING AHEAD',
           'act4.title': 'Pushing agents into science, embodied physics, and Voice-first spatial computing.',
-          'act4.story': 'Next on this thread, I am focusing on two frontiers: <strong class="font-medium text-ink">AI Agent for Science &amp; Embodied Intelligence</strong>—uniting numerical planning, world-model priors, and physics simulation—and <strong class="font-medium text-ink">Voice-first OS for spatial computing and wearables</strong>. Two early proofs-of-concept are already live:',
+          'act4.story': 'Two frontiers on this thread already have shipped work: <strong class="font-medium text-ink">AI Agent for Science &amp; Embodied Intelligence</strong>—combining numerical planning, world-model priors, and physics simulation—and <strong class="font-medium text-ink">Voice-first OS for spatial computing and wearables</strong>. Here are the two proofs-of-concept:',
           'act4.voiceTitle': 'Voice-first OS × Spatial Computing × Wearables',
           'act4.voiceDesc': 'As agents step beyond desktop windows, voice and spatial context become the primary interface. This is where my next prototypes are headed.',
           'res.heading': 'Research Directions & Workflow',
           'res.sub': 'AI Agent for Science · Embodied Intelligence · Voice-first OS',
-          'res.intro': 'My research interests are AI Agent for Science in embodied intelligence, and Voice-first OS interfaces for spatial computing and wearables. I also build reusable tools for paper reading and research communication.',
+          'res.intro': 'I work on AI Agent for Science in embodied intelligence and Voice-first OS for spatial computing and wearables. Outside of experiments and reading, I build reusable tools for research communication.',
           'res.direction': 'RESEARCH DIRECTION',
           'res.scienceTitle': 'AI Agent for Science × Embodied Intelligence',
-          'res.science': 'Exploring how agents combine numerical planning and physics simulation to evaluate spatial hypotheses and actions before execution.',
+          'res.science': 'Can an agent actually rehearse before it moves? I am trying to answer that by connecting numerical planning and physics simulation so spatial assumptions can be tested, not just guessed.',
           'res.voiceTitle': 'Voice-first OS × Spatial Interaction',
-          'res.voice': 'Exploring voice and spatial context as interfaces for wearable devices and everyday agent assistance.',
+          'res.voice': 'Once an agent leaves the screen, what does its interface become? I keep returning to voice and spatial context in wearables as the answer.',
           'res.ppt': 'Open-source Agent Skill turning paper PDFs into editable research-group .pptx decks with PptxGenJS layout grammar and a numbers.md citation ledger.',
           'connect.heading': 'If any chapter of this thread resonates, let’s talk.',
           'connect.desc': 'Reach out about Agent Harnesses, AI Native OS, embodied AI4Science, or open-source collaboration.',
