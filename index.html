@@ -1,80 +1,942 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ci Nie — AI Agent Systems & Research</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;width:min(1180px,90%);background:#f8f8f4;color:#172122;font:16px/1.7 Arial,"Microsoft YaHei",sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;border:0}a:hover,button:hover{color:#cd430e}nav,aside,footer,.links,header{display:flex;align-items:center;gap:28px;flex-wrap:wrap}nav{padding:22px 0;font-size:14px;border-bottom:1px solid #cccfc8}nav b{margin-right:auto;font-size:18px;letter-spacing:-.6px}i{display:inline-block;background:#ed5021;width:20px;height:19px;transform:skew(-22deg);margin:0 12px 0 4px;border-left:5px solid #172122;box-shadow:inset 3px 0 #f8f8f4}main{display:grid;grid-template-columns:45% 55%;align-items:center;padding:68px 0 54px}small,em,time{font:12px/1.5 monospace;letter-spacing:.6px}small{color:#ac370f}h1{font-size:clamp(88px,10vw,144px);letter-spacing:-.085em;line-height:1;margin:18px 0 22px -5px}h1 span{color:#ed5021}h2{font-size:clamp(24px,2vw,30px);line-height:1.35;margin:0;letter-spacing:-.04em}p{color:#515b59;max-width:440px;margin:16px 0 28px}.links{gap:21px;font-size:14px;font-weight:bold}.cta{background:#172122;color:white;padding:12px 22px;border-radius:5px}.cta:hover{background:#be3d12;color:white}figure{margin:0;position:relative}canvas{width:100%;display:block}figcaption{display:flex;justify-content:space-between;font:12px monospace;gap:8px;align-items:center}figcaption button{border-bottom:1px solid;padding:4px 0}aside{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid;padding:24px 0;gap:0}aside a{padding-left:10%;border-left:1px solid #c9cdc7}aside a:first-child{padding:0;border:0}strong{display:block;font-size:36px;letter-spacing:-1.5px;line-height:1.35}aside div{font-size:14px;color:#515b59}header{margin:80px 0 22px;justify-content:space-between}article{display:grid;grid-template-columns:7% 32% 1fr auto;align-items:baseline;border-top:1px solid #c6cbc6;padding:26px 0;gap:12px}article p{margin:0;max-width:510px;font-size:15px}article a{font-size:14px;font-weight:bold}h3{font-size:22px;letter-spacing:-.6px;margin:0}em{display:block;color:#586764;margin-top:6px}footer{margin-top:70px;padding:45px 0;border-top:1px solid;justify-content:space-between}footer a{font-size:clamp(19px,3.5vw,46px);letter-spacing:-.05em}time{color:#586764}
-@media(max-width:800px){nav{gap:14px;font-size:13px}nav b{font-size:16px}nav a:last-child{display:none}main{display:block;padding:40px 0 24px}figure{margin:16px auto 0;max-width:520px}aside{grid-template-columns:1fr;gap:12px}aside a{display:flex;align-items:center;justify-content:space-between;padding:0;border:none}strong{font-size:24px}aside div{font-size:12px}article{grid-template-columns:30px 1fr}article p,article a{grid-column:2}header{margin-top:52px}figcaption{font-size:10px}h1{font-size:90px}nav button{padding:0}}
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <title>Ci Nie · AI Agent Systems &amp; Research</title>
+  <meta name="description" content="Ci Nie (codezzzsleep) — AI Agent Engineer &amp; Researcher. From vertical document harnesses and AI Native OS apps to personal multi-agent workspaces and embodied AI4Science." />
+  <link rel="canonical" href="https://codezzzsleep.github.io/" />
+  <link rel="icon" href="assets/blank-tab.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ci Nie · AI Agent Systems &amp; Research" />
+  <meta property="og:description" content="一条围绕 AI Agent 的主线，从垂直文档 Harness、AI Native OS 生态、Personal Agent 工作台走到科学、具身与下一代交互。" />
+  <meta property="og:url" content="https://codezzzsleep.github.io/" />
+  <meta property="og:image" content="https://codezzzsleep.github.io/assets/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/portfolio.css?v=63063b0d" />
+</head>
+<body class="font-sans selection:bg-cobalt/15 selection:text-cobalt">
 
-#map,.questions,.chapter{display:grid;gap:28px}#map{grid-template-columns:repeat(4,1fr);margin-bottom:42px}#map a{border-top:1px solid #aaa;padding:15px 0;font-weight:bold}.chapter{grid-template-columns:28% 1fr;border-top:1px solid #aeb5af;padding:56px 0;scroll-margin-top:10px}.rail{position:sticky;top:24px;align-self:start}.chapter p,.questions p{max-width:720px;line-height:1.95}.entry{border-top:1px solid #d3d6d1;padding:20px 0}.entry>a{font-weight:bold;font-size:20px}.entry p{margin:8px 0;font-size:15px}.prs a{font:13px monospace;margin-right:12px;color:#ab3910;white-space:nowrap}blockquote{margin:24px 0 0;border-left:3px solid #ed5021;padding:10px 18px;font-weight:bold;background:#efefe9}.questions{grid-template-columns:1fr 1fr}.questions section{border-top:1px solid;padding-top:22px}#research{margin-top:35px}
-@media(max-width:760px){#map{grid-template-columns:1fr 1fr;gap:10px}.chapter,.questions{grid-template-columns:1fr}.rail{position:static}.chapter{padding:32px 0;gap:16px}.rail h3{font-size:17px}.chapter h2{font-size:23px}nav{gap:10px}}
-</style>
-<nav><b><i></i>Ci Nie</b><a href="#work" data-en="Journey">工程主线</a><a href="#research" data-en="Research">研究</a><a href="#contact" data-en="Contact">联系</a><button id="lang">EN</button><a href="https://github.com/codezzzsleep">GitHub ↗</a></nav>
-<main><section><small>AI AGENT SYSTEMS & RESEARCH</small><h1>Ci Nie<span>.</span></h1><h2 data-en="From learning agents to the physical world">从学习型 Agent 到物理世界</h2><p data-en="I started with an agent that reads papers. To understand what happens when a task fails, I moved down into the OS runtime. Today I explore how agents plan observations and rehearse robot actions.">我从帮自己读论文的 Agent 做起，沿着一次任务的执行过程深入 Agentic OS，再把多个助手接进日常工作。现在，我把这些经验带到望远镜巡天和机器人的月面仿真里。</p><div class="links"><a class="cta" href="#work" data-en="Follow the journey ↓">沿着主线阅读　↓</a><a href="mailto:codezzzsleep@gmail.com" data-en="Email me ↗">联系我 ↗</a></div></section>
-<figure><canvas width="1400" height="910" aria-label="BeforeStep · Terrain study"></canvas><figcaption><span data-en="FIG. 01 / BeforeStep · Terrain study">FIG. 01 / BeforeStep · 地形示意</span><button id="path" data-en="Replay path ↻">重播路径 ↻</button></figcaption></figure></main>
-<aside><a href="https://codezzzsleep.github.io/OnCue/"><strong data-en="1st Prize">一等奖</strong><div>GOSIM 2026 · OnCue ↗</div></a><a href="https://www.aholo.cn/hackathon/top50"><strong>Top 50</strong><div>Aholo 3D AI · BeforeStep ↗</div></a><a href="#act-2"><strong><span id="total">57</span> PRs</strong><div data-en="Merged · SoduWork + ANOLISA ↓">已合并 · SoduWork + ANOLISA ↓</div></a></aside>
-<header id="work"><h2 data-en="Engineering journey">AI Agent 工程主线</h2><time id="stamp"></time></header>
-<div id="map"></div><div id="arc"></div>
-<header id="research"><h2 data-en="Research questions">我在研究的问题</h2><small>TRACK II / RESEARCH</small></header>
-<div class="questions"><section><h3>AI for Science × Robotics</h3><p data-en="If several terrain models fit the same image, how should a robot decide whether to proceed or gather another observation?">如果多种地形都符合眼前的图像，机器人该如何判断什么时候可以继续走，什么时候值得停下来再看一眼？</p><a href="#act-4" data-en="Back to BeforeStep ↑">回看 BeforeStep ↑</a></section>
-<section><h3>Voice-first OS × Rokid</h3><p data-en="I’m participating in Spatial Joy 2026, Rokid’s global developer competition.">我参加了 Spatial Joy 2026 Rokid 全球开发大赛。</p><p data-en="In BeforeStep I asked what a robot could infer from a scene. With smart glasses I want to turn that question around. When someone looks at a shelf and says “check that one,” can an agent use gaze and object positions to identify what they mean? If two items are close together, when should it ask “the one on the left?”">在 BeforeStep 里，我关心的是机器人能从眼前的场景推断出什么。换到智能眼镜上，我想把问题反过来：人看着货架说“帮我看看那个”，智能体能否结合视线和物品的位置，判断人指的是哪一件？如果两件东西挨得很近，它什么时候该追问一句“左边那件吗？”</p><a href="https://spatialjoy.rokid.com/2026/" data-en="Competition website ↗">赛事官网 ↗</a></section></div>
-<footer id="contact"><h2 data-en="Get in touch">聊聊你的想法</h2><a href="mailto:codezzzsleep@gmail.com">codezzzsleep@gmail.com ↗</a><a href="#top">↑</a></footer>
-<script>
-const $=x=>document.getElementById(x),home='https://codezzzsleep.github.io/',git='https://github.com/',user='codezzzsleep/',rp=['mdiri-ai/SoduWork','agentic-os-org/ANOLISA'],filter='is:pr author:codezzzsleep is:merged',pr=i=>git+rp[i]+'/pulls?q='+encodeURIComponent(filter)
-let en=false,nums=[44,13,20],date='2026-12-12'
-const stages=[
-['Learning Agents','学习与文档','Learning & documents',
-'读完一篇论文，能把每个数字指回原文吗？','Can I trace every number back to the paper?',
-'我从学习时最常遇到的问题开始。整理一组论文，最花时间的往往是回头确认：这个数字出自哪张表，原文说的又是哪种条件？我把任务拆成找资料、按需解析、校验和交付，开始学习怎样给模型搭一套能发现错误、从失败中恢复的 Harness。',
-'I started with a problem I kept running into while studying. Which table did this number come from, and under what conditions? Building a harness meant deciding when to retrieve a document, how to check an extraction and where to resume after a failure.',
-[
-['MinerU Data Agent','MDIC 2026 · 三等奖 / 3rd Prize','在 YCYC 团队，我用 MinerU 按需解析文档，把数据、出处和资料包一起交付。参赛版本通过了 180 项自动化测试。','With team YCYC, I built a pipeline that returns data alongside its sources. The competition build passed 180 automated tests.',home+'mineru-data-agent/'],
-['research-ppt-skill','★ '+nums[2]+' · GitHub','同样的溯源方法也用在组会上。模型组织论文内容，代码负责排版，数字账本让读者能从可编辑的幻灯片查回论文。','I use the same idea for lab meetings. The model organizes the paper, code lays out editable slides, and a ledger links numbers back to the source.',git+user+'research-ppt-skill']],
-'文档交出去还能复核。换成一条即将发进群里的消息，谁来决定它能不能发？','A document can be reviewed later. Who gets the final say before a message reaches a group chat?'],
-['Agentic OS','应用与运行时','Apps & runtime',
-'从一条群消息，往下看到操作系统。','From a group message down to the runtime.',
-'我在 OctoSense 的 Rinx 宿主上做 OnCue，把起草、核对、发送交给三个不同的角色。沿着这条分工往下看，还有一层问题：如果写入失败，或者任务被打断，上层应用凭什么知道刚才到底发生了什么？这也是我在 ANOLISA 里关注的问题。',
-'Building OnCue on Rinx meant assigning drafting, checking and sending to different actors. That raised a runtime question. If a write fails or a task is interrupted, how does the application know what actually happened? I worked on that boundary in ANOLISA.',
-[
-['OnCue · 群聊试映室','GOSIM 2026 · 一等奖 / 1st Prize','模型先给出三种说法，程序核对事实，人确认后才发送。项目获深圳 GOSIM 智能体应用决赛第一名及 MiniMax 意创万象大奖。','The model drafts three versions, code checks facts, and the user approves sending. OnCue won the GOSIM Shenzhen Agentic App final and the MiniMax award.',home+'OnCue/'],
-['ANOLISA',nums[1]+' merged PRs','我参与了 memory、skillfs、sight 等模块的修复，包括保留记忆编辑失败的结果、修正索引扫描，以及处理中断后的恢复。','I contributed fixes across memory, skillfs and sight, including failed edit outcomes, index scans and interruption recovery.',pr(1),[11038,11015,10993,10908],1]],
-'一次操作的结果可以查清了。明天换一个会话，甚至换一个 Agent，工作还能接得上吗？','What happens when I return tomorrow in another session, or switch to a different agent?'],
-['Personal Agent','个人工作台与开源共建','Workspace & open source',
-'让多个 Agent 接着昨天的工作往下做。','Picking up yesterday’s work across agents.',
-'我日常会在几个编程助手和多个项目之间切换。我想保留每个工具原来的操作方式，又希望下次打开时能分清：哪些是上次留下的记录，哪些是现在还在运行的任务。这个问题把个人工作台、项目记忆和社区里的会话隔离问题串到了一起。',
-'I switch between coding assistants and projects. I want each tool’s native interface, but I also need to distinguish yesterday’s notes from jobs still running today. That connects my workspace and project memory tools to session isolation in shared runtimes.',
-[
-['WebDCC','TypeScript · React · Fastify · SQLite','我把 DeepSeek Harness、Codex 和 Claude Code 放进同一个自托管网页，保留各自的原生交互。','I brought DeepSeek Harness, Codex and Claude Code into a self-hosted workspace while preserving their native interactions.',git+user+'WebDCC'],
-['Project Memory Skill','Cross-session memory','我把个人偏好、项目索引和记忆分开。恢复时只加载选中的项目，再用 Git、进程和已有作业核对进度。','I separate preferences, project indexes and memories, then check Git, processes and jobs before resuming the selected project.',git+user+'project-memory-skill'],
-['SoduWork',nums[0]+' merged PRs','作为外部贡献者，我参与修复了离线权限回归、队列会话隔离、执行记录不一致和桌面端环境问题。','As an external contributor I worked on permission regressions, queue isolation, execution metadata and desktop environments.',pr(0),[1565,1528,1482,1396],0]],
-'在电脑上，我能查 Git 和进程来确认现状。面对一块挡住视线的月岩，机器人又能查什么？','On a computer I can inspect Git and running processes. What can a robot check when a rock blocks its view?'],
-['Agents for Science & Robotics','科学与物理世界','Science & robotics',
-'看不见的地方，先在仿真里走一遍。','Rehearse the unseen terrain in simulation.',
-'把 Agent 用到科学观测和具身任务后，我开始区分两类问题。望远镜下一次往哪儿指，可以交给数值规划；岩石背后是什么地形，单张图像却给不出唯一答案。前者要算出计划，后者要带着几种可能去试。',
-'In science and robotics I encountered two kinds of decisions. A numerical planner can schedule the next telescope pointing. A single image cannot uniquely determine what lies behind a rock, so we have to test several possibilities.',
-[
-['Agentic Observer','GOSIM 2026 · 三等奖 / 3rd Prize','在 cloudbrain 团队，我们用数值规划安排模拟巡天的指向、光纤分配和曝光，让大模型读日志诊断故障。隐藏任务 E–H 得分 31,680，排名第 6。','Team cloudbrain used numerical planning for telescope pointings, fiber allocation and exposures, and a language model for log diagnosis. We ranked sixth on hidden tasks E–H with 31,680 points.',home+'gosim26-agentic-observer/'],
-['BeforeStep · 先见一步','Aholo 3D AI · Global Top 50','在 Next Zenith 团队，我们模拟月球南极的低角度日照。Lux3D 从单张图像提出多种被遮挡地形的假设，轮腿机器人再用 MuJoCo 分别预演跨越动作。','Team Next Zenith simulated low-angle sunlight at the lunar south pole. Lux3D proposed terrain hypotheses from one view, then a wheeled-legged robot rehearsed crossings in MuJoCo.',home+'next-zenith-beforestep/play.html']],
-'如果智能体能感知周围的空间，人又该怎样把意图告诉它？','If agents can sense the space around us, how should we communicate intent?']]
-function render(){
-document.documentElement.lang=en?'en':'zh-CN';$('lang').textContent=en?'中文':'EN'
-document.querySelectorAll('[data-en]').forEach(x=>{x.dataset.cn??=x.textContent;x.textContent=en?x.dataset.en:x.dataset.cn})
-$('total').textContent=nums[0]+nums[1];$('stamp').textContent='GitHub · '+date
-const pick=(a,b)=>en?b:a
-stages[0][7][1][1]='★ '+nums[2]+' · GitHub'
-stages[1][7][1][1]=nums[1]+' merged PRs'
-stages[2][7][2][1]=nums[0]+' merged PRs'
-$('map').innerHTML=stages.map((s,i)=>'<a href="#act-'+(i+1)+'"><small>ACT 0'+(i+1)+'</small><br>'+pick(s[1],s[2])+' ↓</a>').join('')
-$('arc').innerHTML=stages.map(([label,cn,eng,q,qe,p,pe,rows,t,te],i)=>
-`<section class="chapter" id="act-${i+1}"><div class="rail"><small>ACT 0${i+1}</small><h3>${label}</h3></div><div><h2>${pick(q,qe)}</h2><p>${pick(p,pe)}</p>
-${rows.map(([name,tag,z,e,url,ids,repo])=>`<section class="entry"><a href="${url}">${name} ↗</a><em>${tag}</em><p>${pick(z,e)}</p>${ids?'<div class="prs">'+ids.map(n=>'<a href="'+git+rp[repo]+'/pull/'+n+'">#'+n+' ↗</a>').join(' ')+'</div>':''}</section>`).join('')}
-<blockquote>↳　${pick(t,te)}</blockquote></div></section>`).join('')
-}
-$('lang').onclick=()=>{en=!en;render()};render()
-async function get(s){let r=await fetch('https://api.github.com/'+s,{signal:AbortSignal.timeout(7000)});if(!r.ok)throw Error();return r.json()}
-Promise.all([...rp.map(x=>get('search/issues?per_page=1&q='+encodeURIComponent(filter+' repo:'+x)).then(v=>v.incomplete_results?null:v.total_count)),get('repos/'+user+'research-ppt-skill').then(v=>v.stargazers_count)]).then(a=>{if(a.every(Number.isSafeInteger)){nums=a;date=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});render()}}).catch(()=>{})
-const c=document.querySelector('canvas'),g=c.getContext('2d'),{sin,cos,exp}=Math
-g.scale(2,2)
-function point(x,y){let hill=(a,b,w)=>exp(-((x-a)**2+(y-b)**2)/w),h=158*hill(65,-84,6500)+98*hill(-109,-55,4200)+86*hill(115,70,3600)+55*hill(-91,117,1900)-46*hill(-25,39,2200)+12*sin(x/25+y/36)+7*sin(y/12+x/16)+4*cos(x/7-y/10)+2*sin(x/4+y/5);return [350+x*.94-y*.64,245+x*.33+y*.51-h]}
-for(let y=-195;y<=195;y+=2.5){g.beginPath();for(let x=-210;x<=210;x+=1)g.lineTo(...point(x,y));g.strokeStyle='#1b3538';g.lineWidth=.78;g.stroke();g.lineTo(point(210,y)[0],480);g.lineTo(point(-210,y)[0],480);g.fillStyle='#f8f8f4';g.fill()}
-let base=g.getImageData(0,0,1400,910),frame
-function route(n){g.putImageData(base,0,0);g.strokeStyle=g.fillStyle='#ff4b0a';g.lineWidth=3;g.beginPath();let dots=[];for(let j=0;j<=n;j++){let t=j/200,p=point(-40+115*t+30*sin(t*8),183-274*t);g.lineTo(...p);if(j%50===0||j===n)dots.push(p)}g.stroke();for(let [x,y] of dots){g.beginPath();g.arc(x,y,5,0,7);g.fill()}let [x,y]=dots.at(-1);g.beginPath();g.arc(x,y,11,0,7);g.lineWidth=1;g.stroke()}
-route(200);$('path').onclick=()=>{cancelAnimationFrame(frame);let start=performance.now();function run(t){let n=Math.max(0,Math.min(200,Math.floor((t-start)/10)));route(n);if(n<200)frame=requestAnimationFrame(run)}frame=requestAnimationFrame(run)}
-</script></html>
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-40 border-b border-hairline/80 bg-canvas/88 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
+      <a href="#top" class="flex items-center gap-2.5 text-ink hover:opacity-80 transition-opacity">
+        <span class="text-[15px] font-semibold tracking-tight">Ci Nie</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-faint">/ codezzzsleep</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-[13.5px] text-muted">
+        <a href="#engineer-arc" class="nav-link hover:text-ink transition-colors" data-i18n="nav.engineer">Engineer 主线</a>
+        <a href="#act-4" class="nav-link hover:text-ink transition-colors" data-i18n="nav.future">未来方向</a>
+        <a href="#research" class="nav-link hover:text-ink transition-colors" data-i18n="nav.research">Research</a>
+        <a href="#connect" class="nav-link hover:text-ink transition-colors" data-i18n="nav.connect">联系</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="lang-toggle"
+          type="button"
+          class="inline-flex items-center rounded-full border border-hairline bg-surface px-3 py-1.5 font-mono text-[11.5px] font-medium text-muted hover:border-ink/30 hover:text-ink transition-colors"
+          aria-label="Switch language"
+        >EN</button>
+        <a
+          href="https://github.com/codezzzsleep"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-medium text-white hover:bg-ink/85 transition-colors"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true" class="text-[11px]">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Thesis & Narrative Map -->
+    <section class="mx-auto max-w-5xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
+      <div class="max-w-3xl">
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+          <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+          <span data-i18n="hero.eyebrow">ENGINEER · RESEARCH · AI AGENT NARRATIVE</span>
+        </p>
+
+        <h1 class="text-[34px] leading-[1.16] font-semibold tracking-[-0.03em] text-ink sm:text-[50px] sm:leading-[1.12]" data-i18n="hero.title">
+          一条围绕 AI Agent 的主线，<br class="hidden sm:inline" />从垂直工具走到物理世界。
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-[16px] leading-[1.8] text-muted sm:text-[17px]" data-i18n="hero.subtitle">
+          我是 <strong class="font-semibold text-ink">Ci Nie</strong>（<span class="font-mono text-[14.5px] text-ink/80">@codezzzsleep</span>）。我把自己的工作分成两条线：<strong class="font-medium text-ink">Research</strong> 关注科学、具身智能与空间交互中的问题和方法，<strong class="font-medium text-ink">Engineer</strong> 则沿着一条清晰的 AI Agent 演进主线推进——从垂直文档 Harness，到 AI Native OS 生态，到 Personal Agent 工作台与开源共建，再走向科学、具身与下一代交互。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#engineer-arc" class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-ink/85 transition-colors" data-i18n="hero.ctaStory">
+            沿着主线阅读 <span aria-hidden="true">↓</span>
+          </a>
+          <a href="https://github.com/codezzzsleep" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-5 py-2.5 text-[13.5px] font-medium text-ink hover:border-ink/35 transition-colors">
+            GitHub @codezzzsleep <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" data-copy-email class="inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-[13.5px] font-medium text-muted hover:text-ink transition-colors">
+            codezzzsleep@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Act Narrative Roadmap -->
+      <div class="mt-14 grid grid-cols-1 divide-y divide-hairline rounded-2xl border border-hairline bg-surface sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <a href="#act-1" class="group p-5 hover:bg-subtle/50 transition-colors first:rounded-t-2xl lg:first:rounded-l-2xl lg:first:rounded-tr-none">
+          <p class="font-mono text-[11px] text-cobalt">ACT 01</p>
+          <p class="mt-2 text-[15px] font-semibold text-ink group-hover:text-cobalt transition-colors" data-i18n="map.a1Title">垂直任务 Harness</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a1Sub">MinerU Data Agent · MDIC 三等奖</p>
+        </a>
+        <a href="#act-2" class="group p-5 hover:bg-subtle/50 transition-colors sm:border-l sm:border-hairline lg:border-l-0">
+          <p class="font-mono text-[11px] text-cobalt">ACT 02</p>
+          <p class="mt-2 text-[15px] font-semibold text-ink group-hover:text-cobalt transition-colors" data-i18n="map.a2Title">AI Native OS 生态</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a2Sub">OnCue · GOSIM 2026 一等奖 · ANOLISA</p>
+        </a>
+        <a href="#act-3" class="group p-5 hover:bg-subtle/50 transition-colors sm:border-t sm:border-hairline lg:border-t-0">
+          <p class="font-mono text-[11px] text-cobalt">ACT 03</p>
+          <p class="mt-2 text-[15px] font-semibold text-ink group-hover:text-cobalt transition-colors" data-i18n="map.a3Title">Personal Agent 共建</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a3Sub">WebDCC · Project Memory · SoduWork</p>
+        </a>
+        <a href="#act-4" class="group p-5 hover:bg-subtle/50 transition-colors sm:border-t sm:border-l sm:border-hairline lg:border-t-0 lg:border-l-0 last:rounded-b-2xl lg:last:rounded-r-2xl lg:last:rounded-bl-none">
+          <p class="font-mono text-[11px] text-cobalt">ACT 04</p>
+          <p class="mt-2 text-[15px] font-semibold text-ink group-hover:text-cobalt transition-colors" data-i18n="map.a4Title">科学、具身与下一代 OS</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted" data-i18n="map.a4Sub">BeforeStep 全球 Top 50 · Agentic Observer</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Track I: Engineer Story Spine -->
+    <section id="engineer-arc" class="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <div class="flex flex-col gap-2 border-b border-hairline pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-faint">TRACK I / ENGINEER NARRATIVE</p>
+          <h2 class="mt-2 text-[28px] font-semibold tracking-[-0.025em] text-ink sm:text-[34px]" data-i18n="eng.heading">AI Agent 工程主线</h2>
+        </div>
+        <p class="text-[13px] text-faint" data-i18n="eng.hint">只收录主线上的关键节点 · 点击作品可查看完整细节</p>
+      </div>
+
+      <!-- Vertical Spine Container -->
+      <div class="relative mt-12 space-y-16 md:pl-10">
+        <!-- Hairline Spine Line (desktop) -->
+        <div class="hidden md:block absolute left-[11px] top-3 bottom-3 w-px bg-hairline" aria-hidden="true"></div>
+
+        <!-- ACT 01: Vertical Domain Harness -->
+        <div id="act-1" class="relative scroll-mt-24">
+          <div class="hidden md:flex absolute -left-10 top-1.5 h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface font-mono text-[10px] font-semibold text-ink">01</div>
+          <div class="max-w-3xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act1.kicker">STAGE 01 · 垂直任务与 HARNESS</p>
+            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act1.title">先解决垂直领域最真实的问题：上下文组织与可溯源信息获取。</h3>
+            <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act1.story">
+              进入 AI Agent 领域的第一步，我聚焦在垂直任务的 Harness 设计——模型如何组织任务上下文、按需调用工具获取外部资料，并让交付出来的每一条数据都能追回原文、经得起复核。基于 MinerU，我打造了面向垂直文本解析的 <strong class="font-medium text-ink">MinerU Data Agent</strong>，在 MDIC 2026 智能进化·Agent 能力评测赛道获得三等奖。
+            </p>
+          </div>
+
+          <div class="mt-6" id="slot-act-1"></div>
+        </div>
+
+        <!-- ACT 02: AI Native OS Ecosystem -->
+        <div id="act-2" class="relative scroll-mt-24">
+          <div class="hidden md:flex absolute -left-10 top-1.5 h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface font-mono text-[10px] font-semibold text-ink">02</div>
+          <div class="max-w-3xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act2.kicker">STAGE 02 · AI NATIVE OS 生态</p>
+            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act2.title">AI Native OS 生态兴起时，我在应用层和系统层都留下了真实的贡献。</h3>
+            <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act2.story">
+              OctoSense 团队用 Rust 构建了 AI Native OS 与 Rinx 宿主环境，这是国内最早把 Agent 运行时做成操作系统的尝试之一。我在应用层打造了 <strong class="font-medium text-ink">OnCue · 群聊试映室</strong>——解决「人在群聊开口前如何安全借力 Agent」这一高频痛点：助手起草措辞，程序核查事实，人确认后发送，获得深圳 GOSIM 2026 智能体应用一等奖（MiniMax 意创万象大奖）。与此同时，我也在 <strong class="font-medium text-ink">ANOLISA</strong> 这个 Agentic OS 的 runtime 基础层持续提交补丁，从应用到系统，都有实质投入。
+            </p>
+          </div>
+
+          <div class="mt-6" id="slot-act-2"></div>
+
+          <div class="mt-6 flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cobalt">AGENTIC OS RUNTIME · CO-BUILD</span>
+                <span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">★ 703 · 13 Merged PRs</span>
+              </div>
+              <h4 class="mt-4 text-[21px] font-semibold tracking-tight text-ink">ANOLISA</h4>
+              <p class="mt-2 text-[14px] leading-[1.75] text-muted" data-i18n="act2.anoDesc">
+                ANOLISA 是 Agentic OS 的 runtime 基础层，负责安全隔离、运行时可观测性与 Tokenless 响应压缩。我在 memory、skillfs、sight、sec-core、ckpt 等核心模块提交了 13 个合并补丁，主要解决系统状态在异常路径下的一致性问题。
+              </p>
+              <div class="mt-5 space-y-2 border-t border-hairline pt-4 font-mono text-[11.5px] text-muted">
+                <div class="flex items-center justify-between gap-2"><a href="https://github.com/agentic-os-org/ANOLISA/pull/11038" class="hover:text-cobalt">PR #11038 · Memory Edit Outcomes</a><span class="text-emerald-700">Merged</span></div>
+                <div class="flex items-center justify-between gap-2"><a href="https://github.com/agentic-os-org/ANOLISA/pull/11015" class="hover:text-cobalt">PR #11015 · SkillFS Scan Index</a><span class="text-emerald-700">Merged</span></div>
+                <div class="flex items-center justify-between"><span>PR #10993 · Sight Interruption Recovery</span><span class="text-emerald-700">Merged</span></div>
+                <div class="flex items-center justify-between"><span>PR #10908 · Sec-Core Listener Test</span><span class="text-emerald-700">Merged</span></div>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline">
+              <a href="https://github.com/agentic-os-org/ANOLISA/pulls?q=is%3Apr+author%3Acodezzzsleep+is%3Amerged" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-cobalt transition-colors" data-i18n="act2.anoLink">
+                查看全部已合并 PR <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACT 03: Personal Agent & Open Source -->
+        <div id="act-3" class="relative scroll-mt-24">
+          <div class="hidden md:flex absolute -left-10 top-1.5 h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface font-mono text-[10px] font-semibold text-ink">03</div>
+          <div class="max-w-3xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act3.kicker">STAGE 03 · PERSONAL AGENT 与开源共建</p>
+            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act3.title">Personal Agent 成为日常后，我造了自己的工具，也在开源社区里解决真实的工程问题。</h3>
+            <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act3.story">
+              随着 Personal Agent 进入日常工程，我开源了统一网页工作台 <strong class="font-medium text-ink">WebDCC</strong>，保留 DeepSeek Harness、Codex 与 Claude Code 的原生交互。我也开发了 <strong class="font-medium text-ink">Project Memory Skill</strong>，让 Agent 跨会话恢复多项目工作。作为外部贡献者，我在 <strong class="font-medium text-ink">SoduWork</strong>（9.5k+ ★）合并了 39 个 PR，覆盖离线权限回归、队列会话状态、执行元数据一致性与桌面端环境修复。
+            </p>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-7" id="slot-act-3-webdcc"></div>
+            <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-cobalt">OPEN SOURCE CO-BUILD</span>
+                  <span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">★ 9.5k+ · 39 Merged PRs</span>
+                </div>
+                <h4 class="mt-4 text-[21px] font-semibold tracking-tight text-ink">SoduWork</h4>
+                <p class="mt-2 text-[14px] leading-[1.75] text-muted" data-i18n="act3.soduDesc">
+                  面向多 Harness、多智能体团队协作的开源 AI Native 引擎。我的补丁覆盖离线质量门禁中的权限回归测试、云端队列会话状态隔离、本地执行元数据一致性、IPv6 预览与桌面端环境修复。
+                </p>
+                <div class="mt-5 space-y-2 border-t border-hairline pt-4 font-mono text-[11.5px] text-muted">
+                  <div class="flex items-center justify-between gap-2"><a href="https://github.com/mdiri-ai/SoduWork/pull/1565" class="hover:text-cobalt">PR #1565 · Runner Usage Summaries</a><span class="text-emerald-700">Merged</span></div>
+                  <div class="flex items-center justify-between gap-2"><a href="https://github.com/mdiri-ai/SoduWork/pull/1528" class="hover:text-cobalt">PR #1528 · Stale Assignment Previews</a><span class="text-emerald-700">Merged</span></div>
+                  <div class="flex items-center justify-between"><span>PR #1482 · Robot Task Recovery</span><span class="text-emerald-700">Merged</span></div>
+                  <div class="flex items-center justify-between"><span>PR #1396 · Permission Regression</span><span class="text-emerald-700">Merged</span></div>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline">
+                <a href="https://github.com/mdiri-ai/SoduWork/pulls?q=is%3Apr+author%3Acodezzzsleep+is%3Amerged" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-cobalt transition-colors" data-i18n="act3.soduLink">
+                  查看全部已合并 PR <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a id="personal-memory" href="https://github.com/codezzzsleep/project-memory-skill" target="_blank" rel="noopener noreferrer" aria-labelledby="personal-memory-title" aria-describedby="personal-memory-description" class="story-card group mt-6 flex scroll-mt-24 flex-col rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-3">
+              <h4 id="personal-memory-title" class="text-[21px] font-semibold text-ink group-hover:text-cobalt transition-colors">Project Memory Skill</h4>
+              <span class="text-faint group-hover:text-ink transition-colors" aria-hidden="true">↗</span>
+            </div>
+            <p id="personal-memory-description" class="mt-2 max-w-3xl text-[14px] leading-[1.75] text-muted" data-i18n="act3.memoryDesc">
+              个人偏好、项目索引和项目记忆分层保存。换会话时只加载选定项目的记忆和账本，核对 Git、运行中的进程和已有作业，再从已确认的进度继续。
+            </p>
+          </a>
+        </div>
+
+        <!-- ACT 04: Next Frontier — AI4Science, Embodied & Voice-first OS -->
+        <div id="act-4" class="relative scroll-mt-24">
+          <div class="hidden md:flex absolute -left-10 top-1.5 h-6 w-6 items-center justify-center rounded-full border border-ink bg-ink font-mono text-[10px] font-semibold text-white">04</div>
+          <div class="max-w-3xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt" data-i18n="act4.kicker">STAGE 04 · 面向未来的下一步</p>
+            <h3 class="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[26px]" data-i18n="act4.title">把 Agent 推向科学、具身物理世界，与 Voice-first 空间交互。</h3>
+            <p class="mt-3 text-[15px] leading-[1.8] text-muted" data-i18n="act4.story">
+              沿着这条主线，我在两个方向上都已落地——一是 <strong class="font-medium text-ink">AI Agent for Science 在具身智能中的应用</strong>，让智能体结合数值规划与物理仿真，在真实空间里先推演、再行动；二是 <strong class="font-medium text-ink">Voice-first OS 在空间感知计算与智能穿戴设备中的交互</strong>。第一个方向上，两件作品已经公开验证：
+            </p>
+          </div>
+
+          <div id="beforestep" class="mt-6 scroll-mt-24"></div>
+          <div id="slot-act-4-observer" class="mt-6"></div>
+
+          <!-- Voice-first OS & Spatial Computing Horizon Banner -->
+          <div class="mt-6 rounded-2xl border border-hairline bg-ink p-6 sm:p-8 text-white flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="max-w-2xl">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">NEXT HORIZON · INTERACTION</p>
+              <h4 class="mt-2 font-serif text-[22px] sm:text-[24px] leading-snug font-normal text-white" data-i18n="act4.voiceTitle">
+                Voice-first OS × 空间感知计算 × 智能穿戴设备
+              </h4>
+              <p class="mt-2 text-[14px] leading-[1.75] text-white/75" data-i18n="act4.voiceDesc">
+                当 Agent 从屏幕窗口中走出来，语音与空间上下文将成为第一交互界面。这是我接下来持续研究与原型验证的重点方向。
+              </p>
+            </div>
+            <span class="shrink-0 self-start sm:self-center rounded-full border border-white/20 px-3.5 py-1.5 font-mono text-[11px] text-white/80">2026 → 2027</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track II: Research Directions & Workflow -->
+    <section id="research" class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-16">
+      <div class="border-t border-hairline pt-14">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-faint">TRACK II / RESEARCH</p>
+            <h2 class="mt-2 text-[28px] font-semibold tracking-[-0.025em] text-ink sm:text-[32px]" data-i18n="res.heading">Research · 方向与工作流</h2>
+          </div>
+          <p class="text-[13px] text-faint" data-i18n="res.sub">AI Agent for Science · 具身智能 · Voice-first OS</p>
+        </div>
+
+        <p class="mt-4 max-w-3xl text-[15px] leading-[1.8] text-muted" data-i18n="res.intro">
+          我关注 AI Agent for Science 在具身智能中的应用，以及 Voice-first OS 与空间感知计算的交互方式。读论文、做研究交流之外，也在持续打磨可复用的工作流工具。
+        </p>
+
+        <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <article class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
+            <p class="font-mono text-[11px] text-faint" data-i18n="res.direction">RESEARCH DIRECTION</p>
+            <h3 class="mt-3 text-[17px] font-semibold text-ink" data-i18n="res.scienceTitle">AI Agent for Science × 具身智能</h3>
+            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.science">我想知道智能体能不能在行动前真正「推演」一遍——把数值规划和物理仿真接在一起，让空间假设可以被验证，而不只是被猜测。</p>
+          </article>
+
+          <article class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
+            <p class="font-mono text-[11px] text-faint" data-i18n="res.direction">RESEARCH DIRECTION</p>
+            <h3 class="mt-3 text-[17px] font-semibold text-ink" data-i18n="res.voiceTitle">Voice-first OS × 空间交互</h3>
+            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.voice">当 Agent 离开屏幕，语音和空间上下文会变成什么样的界面？我在穿戴设备与空间计算的结合上一直在想这个问题。</p>
+          </article>
+
+          <a href="https://github.com/codezzzsleep/research-ppt-skill" target="_blank" rel="noopener noreferrer" class="story-card group rounded-2xl border border-hairline bg-surface p-5 sm:p-6 sm:col-span-2">
+            <div class="flex items-center justify-between font-mono text-[11px] text-faint">
+              <span>RESEARCH WORKFLOW · ★ 11</span>
+              <span class="group-hover:text-ink transition-colors">↗</span>
+            </div>
+            <h3 class="mt-3 text-[17px] font-semibold text-ink group-hover:text-cobalt transition-colors">research-ppt-skill</h3>
+            <p class="mt-1.5 text-[13.5px] leading-[1.7] text-muted" data-i18n="res.ppt">
+              将论文 PDF 自动整理为可编辑组会汇报 .pptx 的开源 Agent Skill：版式交给代码、内容交给模型、每个数字通过数据账本溯源到原文。
+            </p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect Footer -->
+    <section id="connect" class="mx-auto max-w-5xl px-5 pt-6 pb-20 sm:px-8 sm:pb-24">
+      <div class="rounded-3xl border border-hairline bg-surface p-8 sm:p-11 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-lg">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">CONNECT</p>
+          <h2 class="mt-2.5 text-[26px] font-semibold tracking-[-0.025em] text-ink sm:text-[32px]" data-i18n="connect.heading">
+            如果这条主线里的某件事打动了你，欢迎聊聊。
+          </h2>
+          <p class="mt-2.5 text-[14.5px] leading-[1.75] text-muted" data-i18n="connect.desc">
+            无论是 Agent Harness、AI Native OS、AI4Science 具身仿真还是开源合作，都可以直接联系我。
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start gap-3 lg:items-end">
+          <a href="mailto:codezzzsleep@gmail.com" class="text-[19px] font-semibold tracking-tight text-ink hover:text-cobalt transition-colors sm:text-[22px]">
+            codezzzsleep@gmail.com
+          </a>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-copy-email class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 py-2 text-[13px] font-medium text-ink hover:border-ink/35 transition-colors" data-i18n="connect.copy">
+              复制邮箱
+            </button>
+            <a href="https://github.com/codezzzsleep" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-white hover:bg-ink/85 transition-colors">
+              GitHub @codezzzsleep <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-9 flex flex-col items-center justify-between gap-3 text-[12.5px] text-faint sm:flex-row">
+        <p>© 2026 Ci Nie · <span class="font-mono">codezzzsleep</span></p>
+        <div class="flex items-center gap-5">
+          <a href="https://github.com/codezzzsleep?tab=repositories" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors" data-i18n="footer.allRepos">全部公开仓库 ↗</a>
+          <a href="https://github.com/codezzzsleep/codezzzsleep.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors" data-i18n="footer.source">站点源码 ↗</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 sm:p-6 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-hairline bg-surface shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-hairline bg-surface/90 px-6 py-4 backdrop-blur-md">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-kicker" class="font-mono text-[11px] uppercase tracking-wider text-faint"></span>
+          <span id="modal-badge" class="rounded-full px-2.5 py-0.5 text-[11px] font-medium"></span>
+        </div>
+        <button id="modal-close" type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-canvas text-muted hover:text-ink hover:border-ink/30 transition-colors" aria-label="Close">✕</button>
+      </div>
+
+      <div class="border-b border-hairline bg-subtle/70 p-4 sm:p-6 flex items-center justify-center">
+        <img id="modal-img" src="" alt="" class="max-h-[380px] w-full rounded-xl object-contain" />
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <h3 id="modal-title" class="text-[24px] font-semibold tracking-tight text-ink sm:text-[28px]"></h3>
+        <p id="modal-tagline" class="mt-1.5 text-[15px] text-cobalt font-medium"></p>
+        <p id="modal-summary" class="mt-4 text-[14.5px] leading-[1.8] text-muted"></p>
+
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-hairline bg-canvas p-4">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-faint" data-i18n="modal.highlights">关键设计</p>
+            <ul id="modal-highlights" class="mt-2.5 space-y-2 text-[13.5px] leading-[1.6] text-ink/90"></ul>
+          </div>
+          <div class="rounded-2xl border border-hairline bg-canvas p-4">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-faint" data-i18n="modal.evidence">公开验证与成果</p>
+            <ul id="modal-evidence" class="mt-2.5 space-y-2 text-[13.5px] leading-[1.6] text-ink/90"></ul>
+          </div>
+        </div>
+
+        <div id="modal-tags" class="mt-6 flex flex-wrap gap-2"></div>
+        <div id="modal-links" class="mt-7 flex flex-wrap items-center gap-3 border-t border-hairline pt-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-bar fixed bottom-6 left-1/2 z-50 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-white shadow-lg" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const I18N = {
+        zh: {
+          'nav.engineer': 'Engineer 主线',
+          'nav.future': '未来方向',
+          'nav.research': 'Research',
+          'nav.connect': '联系',
+          'hero.eyebrow': 'ENGINEER · RESEARCH · AI AGENT NARRATIVE',
+          'hero.title': '一条围绕 AI Agent 的主线，<br class="hidden sm:inline" />从垂直工具走到物理世界。',
+          'hero.subtitle': '我是 <strong class="font-semibold text-ink">Ci Nie</strong>（<span class="font-mono text-[14.5px] text-ink/80">@codezzzsleep</span>）。我把自己的工作分成两条线：<strong class="font-medium text-ink">Research</strong> 关注科学、具身智能与空间交互中的问题和方法，<strong class="font-medium text-ink">Engineer</strong> 则沿着一条清晰的 AI Agent 演进主线推进——从垂直文档 Harness，到 AI Native OS 生态，到 Personal Agent 工作台与开源共建，再走向科学、具身与下一代交互。',
+          'hero.ctaStory': '沿着主线阅读 <span aria-hidden="true">↓</span>',
+          'map.a1Title': '垂直任务 Harness',
+          'map.a1Sub': 'MinerU Data Agent · MDIC 三等奖',
+          'map.a2Title': 'AI Native OS 生态',
+          'map.a2Sub': 'OnCue · GOSIM 2026 一等奖 · ANOLISA',
+          'map.a3Title': 'Personal Agent 共建',
+          'map.a3Sub': 'WebDCC · Project Memory · SoduWork',
+          'map.a4Sub': 'BeforeStep 全球 Top 50 · Agentic Observer',
+          'eng.heading': 'AI Agent 工程主线',
+          'eng.hint': '只收录主线上的关键节点 · 点击作品可查看完整细节',
+          'act1.kicker': 'STAGE 01 · 垂直任务与 HARNESS',
+          'act1.title': '先解决垂直领域最真实的问题：上下文组织与可溯源信息获取。',
+          'act1.story': '进入 AI Agent 领域的第一步，我聚焦在垂直任务的 Harness 设计——模型如何组织任务上下文、按需调用工具获取外部资料，并让交付出来的每一条数据都能追回原文、经得起复核。基于 MinerU，我打造了面向垂直文本解析的 <strong class="font-medium text-ink">MinerU Data Agent</strong>，在 MDIC 2026 智能进化·Agent 能力评测赛道获得三等奖。',
+          'act2.kicker': 'STAGE 02 · AI NATIVE OS 生态',
+          'act2.title': 'AI Native OS 生态兴起时，我在应用层和系统层都留下了真实的贡献。',
+          'act2.story': 'OctoSense 团队用 Rust 构建了 AI Native OS 与 Rinx 宿主环境，这是国内最早把 Agent 运行时做成操作系统的尝试之一。我在应用层打造了 <strong class="font-medium text-ink">OnCue · 群聊试映室</strong>——解决「人在群聊开口前如何安全借力 Agent」这一高频痛点：助手起草措辞，程序核查事实，人确认后发送，获得深圳 GOSIM 2026 智能体应用一等奖（MiniMax 意创万象大奖）。与此同时，我也在 <strong class="font-medium text-ink">ANOLISA</strong> 这个 Agentic OS 的 runtime 基础层持续提交补丁，从应用到系统，都有实质投入。',
+          'act2.anoDesc': 'ANOLISA 是 Agentic OS 的 runtime 基础层，负责安全隔离、运行时可观测性与 Tokenless 响应压缩。我在 memory、skillfs、sight、sec-core、ckpt 等核心模块提交了 13 个合并补丁，主要解决系统状态在异常路径下的一致性问题。',
+          'act2.anoLink': '查看全部已合并 PR <span>↗</span>',
+          'act3.kicker': 'STAGE 03 · PERSONAL AGENT 与开源共建',
+          'act3.title': 'Personal Agent 成为日常后，我造自己的工作台，也在高星社区里修真实问题。',
+          'act3.story': '随着 Personal Agent 进入日常工程，我开源了统一网页工作台 <strong class="font-medium text-ink">WebDCC</strong>，保留 DeepSeek Harness、Codex 与 Claude Code 的原生交互。我也开发了 <strong class="font-medium text-ink">Project Memory Skill</strong>，让 Agent 跨会话恢复多项目工作。作为外部贡献者，我在 <strong class="font-medium text-ink">SoduWork</strong>（9.5k+ ★）合并了 39 个 PR，覆盖离线权限回归、队列会话状态、执行元数据一致性与桌面端环境修复。',
+          'act3.memoryDesc': '个人偏好、项目索引和项目记忆分层保存。换会话时只加载选定项目的记忆和账本，核对 Git、运行中的进程和已有作业，再从已确认的进度继续。',
+          'act3.soduDesc': '面向多 Harness、多智能体团队协作的开源 AI Native 引擎。持续围绕真实工程边界提交补丁：离线质量门禁中的权限回归测试、云端队列会话状态隔离、本地执行元数据一致性、IPv6 预览与桌面端环境修复。',
+          'act3.soduLink': '查看全部已合并 PR <span>↗</span>',
+          'act4.kicker': 'STAGE 04 · 面向未来的下一步',
+          'act4.title': '把 Agent 推向科学、具身物理世界，与 Voice-first 空间交互。',
+          'act4.story': '沿着这条主线，我在两个方向上都已落地——一是 <strong class="font-medium text-ink">AI Agent for Science 在具身智能中的应用</strong>，让智能体结合数值规划与物理仿真，在真实空间里先推演、再行动；二是 <strong class="font-medium text-ink">Voice-first OS 在空间感知计算与智能穿戴设备中的交互</strong>。第一个方向上，两件作品已经公开验证：',
+          'act4.voiceTitle': 'Voice-first OS × 空间感知计算 × 智能穿戴设备',
+          'act4.voiceDesc': '当 Agent 从屏幕窗口中走出来，语音与空间上下文将成为第一交互界面。这是我接下来持续研究与原型验证的重点方向。',
+          'res.heading': 'Research · 方向与工作流',
+          'res.sub': 'AI Agent for Science · 具身智能 · Voice-first OS',
+          'res.intro': '我关注 AI Agent for Science 在具身智能中的应用，以及 Voice-first OS 与空间感知计算的交互方式。读论文、做研究交流之外，也在持续打磨可复用的工作流工具。',
+          'res.direction': 'RESEARCH DIRECTION',
+          'res.scienceTitle': 'AI Agent for Science × 具身智能',
+          'res.science': '我想知道智能体能不能在行动前真正「推演」一遍——把数值规划和物理仿真接在一起，让空间假设可以被验证，而不只是被猜测。',
+          'res.voiceTitle': 'Voice-first OS × 空间交互',
+          'res.voice': '当 Agent 离开屏幕，语音和空间上下文会变成什么样的界面？我在穿戴设备与空间计算的结合上一直在想这个问题。',
+          'res.ppt': '将论文 PDF 自动整理为可编辑组会汇报 .pptx 的开源 Agent Skill：版式交给代码、内容交给模型、每个数字通过数据账本溯源到原文。',
+          'connect.heading': '如果这条主线里的某件事打动了你，欢迎聊聊。',
+          'connect.desc': '无论是 Agent Harness、AI Native OS、AI4Science 具身仿真还是开源合作，都可以直接联系我。',
+          'connect.copy': '复制邮箱',
+          'footer.allRepos': '全部公开仓库 ↗',
+          'footer.source': '站点源码 ↗',
+          'modal.highlights': '关键设计',
+          'modal.evidence': '公开验证与成果',
+          'card.details': '查看项目细节',
+          'toast.copied': '已复制邮箱：codezzzsleep@gmail.com',
+          'toast.copyFailed': '复制未完成，请直接使用邮箱链接。',
+          'modal.close': '关闭项目详情'
+        },
+        en: {
+          'nav.engineer': 'Engineer Arc',
+          'nav.future': 'Next Frontier',
+          'nav.research': 'Research',
+          'nav.connect': 'Connect',
+          'hero.eyebrow': 'ENGINEER · RESEARCH · AI AGENT NARRATIVE',
+          'hero.title': 'One coherent AI Agent thread,<br class="hidden sm:inline" />from vertical harnesses to the physical world.',
+          'hero.subtitle': 'I am <strong class="font-semibold text-ink">Ci Nie</strong> (<span class="font-mono text-[14.5px] text-ink/80">@codezzzsleep</span>). My work runs on two tracks: <strong class="font-medium text-ink">Research</strong> explores questions in science, embodied intelligence, and spatial interaction, while <strong class="font-medium text-ink">Engineer</strong> follows one continuous AI Agent arc—from vertical document harnesses and AI Native OS apps to personal multi-agent workspaces, open-source engineering, and embodied AI4Science.',
+          'hero.ctaStory': 'Follow the Thread <span aria-hidden="true">↓</span>',
+          'map.a1Title': 'Vertical Harness',
+          'map.a1Sub': 'MinerU Data Agent · MDIC 3rd Prize',
+          'map.a2Title': 'AI Native OS',
+          'map.a2Sub': 'OnCue · GOSIM 2026 1st Prize · ANOLISA',
+          'map.a3Title': 'Personal Agent & OSS',
+          'map.a3Sub': 'WebDCC · Project Memory · SoduWork',
+          'map.a4Sub': 'BeforeStep Global Top 50 · Agentic Observer',
+          'eng.heading': 'The AI Agent Engineering Thread',
+          'eng.hint': 'Only milestone works that belong to the thread · Click any card to inspect',
+          'act1.kicker': 'STAGE 01 · VERTICAL DOMAIN HARNESS',
+          'act1.title': 'Start with the hardest vertical problem: context curation and verifiable provenance.',
+          'act1.story': 'My entry into AI Agents focused on vertical harness engineering—how an agent organizes context, retrieves external documents on demand, and delivers traceable, verifiable outputs. Built on MinerU, <strong class="font-medium text-ink">MinerU Data Agent</strong> won 3rd Prize in the MDIC 2026 Agent Capability Track.',
+          'act2.kicker': 'STAGE 02 · AI NATIVE OS ECOSYSTEM',
+          'act2.title': 'As AI Native OS emerged, I contributed at both the application layer and the runtime foundation.',
+          'act2.story': 'With the rise of AI Native OS and OctoSense’s Rust-based Rinx runtime, I built <strong class="font-medium text-ink">OnCue</strong> at the application layer—a group-chat rehearsal room where the LLM drafts, code verifies facts, and humans approve before sending, winning 1st Prize at GOSIM 2026 (MiniMax Grand Award). At the same time, I kept patching <strong class="font-medium text-ink">ANOLISA</strong>, the runtime foundation of an Agentic OS, with real fixes across its core modules.',
+          'act2.anoDesc': 'ANOLISA is the runtime foundation of an Agentic OS—security isolation, runtime observability, and Tokenless response compression. My 13 merged patches span the memory, skillfs, sight, sec-core, and ckpt modules, focusing on system state consistency in failure paths.',
+          'act2.anoLink': 'View All Merged PRs <span>↗</span>',
+          'act3.kicker': 'STAGE 03 · PERSONAL AGENT & OPEN SOURCE',
+          'act3.title': 'When personal agents went mainstream, I built my own workspace and shipped fixes upstream.',
+          'act3.story': 'As personal agents became part of my daily workflow, I built <strong class="font-medium text-ink">WebDCC</strong>—a self-hosted workspace keeping DeepSeek Harness, Codex, and Claude Code in their native interfaces. I also built <strong class="font-medium text-ink">Project Memory Skill</strong> so agents can resume multi-project work across sessions. As an external contributor, I have 39 merged PRs in <strong class="font-medium text-ink">SoduWork</strong> (9.5k+ ★), covering offline permission regression, queued session isolation, execution metadata consistency, and desktop packaging.',
+          'act3.memoryDesc': 'Keep personal preferences, the project index, and project memory in separate layers. Load the selected project and its job ledger on resume, then recheck Git, running processes, and existing jobs before continuing.',
+          'act3.soduDesc': 'An open-source AI-native multi-harness team engine. My upstream fixes cover offline permission regression gates, queued session state isolation, execution metadata consistency, IPv6 cloud previews, and desktop packaging.',
+          'act3.soduLink': 'View All Merged PRs <span>↗</span>',
+          'act4.kicker': 'STAGE 04 · LOOKING AHEAD',
+          'act4.title': 'Pushing agents into science, embodied physics, and Voice-first spatial computing.',
+          'act4.story': 'Two frontiers on this thread already have shipped work: <strong class="font-medium text-ink">AI Agent for Science &amp; Embodied Intelligence</strong>—combining numerical planning, world-model priors, and physics simulation—and <strong class="font-medium text-ink">Voice-first OS for spatial computing and wearables</strong>. Here are the two proofs-of-concept:',
+          'act4.voiceTitle': 'Voice-first OS × Spatial Computing × Wearables',
+          'act4.voiceDesc': 'As agents step beyond desktop windows, voice and spatial context become the primary interface. This is where my next prototypes are headed.',
+          'res.heading': 'Research Directions & Workflow',
+          'res.sub': 'AI Agent for Science · Embodied Intelligence · Voice-first OS',
+          'res.intro': 'I work on AI Agent for Science in embodied intelligence and Voice-first OS for spatial computing and wearables. Outside of experiments and reading, I build reusable tools for research communication.',
+          'res.direction': 'RESEARCH DIRECTION',
+          'res.scienceTitle': 'AI Agent for Science × Embodied Intelligence',
+          'res.science': 'Can an agent actually rehearse before it moves? I am trying to answer that by connecting numerical planning and physics simulation so spatial assumptions can be tested, not just guessed.',
+          'res.voiceTitle': 'Voice-first OS × Spatial Interaction',
+          'res.voice': 'Once an agent leaves the screen, what does its interface become? I keep returning to voice and spatial context in wearables as the answer.',
+          'res.ppt': 'Open-source Agent Skill turning paper PDFs into editable research-group .pptx decks with PptxGenJS layout grammar and a numbers.md citation ledger.',
+          'connect.heading': 'If any chapter of this thread resonates, let’s talk.',
+          'connect.desc': 'Reach out about Agent Harnesses, AI Native OS, embodied AI4Science, or open-source collaboration.',
+          'connect.copy': 'Copy Email',
+          'footer.allRepos': 'All Public Repos ↗',
+          'footer.source': 'Site Source ↗',
+          'modal.highlights': 'Key Design',
+          'modal.evidence': 'Verification & Impact',
+          'card.details': 'Inspect Details',
+          'toast.copied': 'Copied: codezzzsleep@gmail.com',
+          'toast.copyFailed': 'Copy failed. Please use the email link.',
+          'modal.close': 'Close project details'
+        }
+      };
+
+      const WORKS = {
+        mineru: {
+          id: 'mineru',
+          kicker: 'ACT 01 · VERTICAL HARNESS',
+          badge: { zh: 'MDIC 2026 三等奖', en: 'MDIC 2026 3rd Prize', tone: 'amber' },
+          title: { zh: 'MinerU Data Agent', en: 'MinerU Data Agent' },
+          tagline: {
+            zh: '一句话理解任务，按需解析复杂文档，每份结果可溯源、可验证',
+            en: 'Natural-language document parsing harness with source-traceable outputs'
+          },
+          summary: {
+            zh: '面向垂直文本解析的工程 Harness（YCYC 团队）。按需调度 MinerU 解析外部文档，内置校验与失败恢复机制，交付可溯源的数据与资料包，180 项自动化测试全部通过。',
+            en: 'Built by team YCYC for MDIC 2026. Orchestrates on-demand MinerU document parsing with validation, recovery checkpoints, and traceable evidence bundles—backed by 180 passing automated tests.'
+          },
+          image: 'assets/mineru.jpg',
+          imageFit: 'cover',
+          highlights: {
+            zh: ['按需文档解析与上下文组织，避免盲目全量读取', '输出字段强制绑定原文溯源位置与解析轨迹', 'Python 3.10–3.13 CLI 独立运行，内置中断恢复与校验'],
+            en: ['Selective on-demand parsing instead of blind full-dump ingestion', 'Every extracted record binds back to source provenance and trace', 'Python 3.10–3.13 CLI with built-in verification and recovery']
+          },
+          evidence: {
+            zh: ['MDIC 2026 智能进化 · Agent 能力评测赛道三等奖（官方可查）', '180 项测试全部通过，MIT 开源并附完整技术报告与演示页'],
+            en: ['MDIC 2026 Agent Capability Track 3rd Prize (verified officially)', '180 automated tests passing under MIT license with technical report']
+          },
+          tags: ['Python', 'MinerU', 'Agent Harness', '180 Tests'],
+          links: [
+            { label: { zh: '项目主页', en: 'Project Site' }, url: 'https://codezzzsleep.github.io/mineru-data-agent/', primary: true },
+            { label: { zh: '官方获奖名单', en: 'Winners' }, url: 'https://mineru.net/MDIC2026/competition' },
+            { label: { zh: 'GitHub 源码', en: 'GitHub' }, url: 'https://github.com/codezzzsleep/mineru-data-agent' }
+          ]
+        },
+        oncue: {
+          id: 'oncue',
+          kicker: 'ACT 02 · AI NATIVE OS APP',
+          badge: { zh: 'GOSIM 2026 一等奖', en: 'GOSIM 2026 1st Prize', tone: 'amber' },
+          title: { zh: 'OnCue · 群聊试映室', en: 'OnCue · Group Rehearsal Room' },
+          tagline: {
+            zh: '在群里开口之前，先试映三种说法：助手写措辞，程序核对，人确认发送',
+            en: 'Rehearse three replies before speaking: LLM drafts, code verifies, human sends'
+          },
+          summary: {
+            zh: '构建于 OctoSense / 官方 Rinx 1.3.0 生态的智能体群聊应用，获深圳 GOSIM 2026 智能体应用决赛第一名（MiniMax · 意创万象大奖）。将大模型生成表达与确定性程序核对分离，把最终发送权留在人手里。',
+            en: 'Winner of GOSIM 2026 Agentic App 1st Prize (MiniMax Grand Award). Built on official Rinx 1.3.0 / Matrix / Splash, separating LLM phrasing from deterministic fact checks with human-in-the-loop approval.'
+          },
+          image: 'assets/oncue.jpg',
+          imageFit: 'cover',
+          highlights: {
+            zh: ['读群上下文 → 试映三种说法 → 程序拦错 → 人工确认发送 → 看反响', '原生运行于 OctoSense / 官方 Rinx 1.3.0 宿主与 Matrix / Splash', '配套完整自动化验证工具，沉淀 85 项 UI 场景与 437 项逻辑测试'],
+            en: ['Full loop: read chat → rehearse 3 drafts → deterministic guard → human confirm', 'Native mini-app on OctoSense / official Rinx 1.3.0 & Matrix / Splash', 'Backed by 85 UI scenarios and 12 suites / 437 logic regression tests']
+          },
+          evidence: {
+            zh: ['深圳 GOSIM 2026 智能体应用一等奖 · MiniMax 意创万象大奖', '85/85 界面场景通过，437 项逻辑回归测试通过，附真机演示视频'],
+            en: ['GOSIM 2026 Agentic App 1st Prize (verified on official winners page)', '85/85 UI scenarios & 437 logic tests passing, with real device video']
+          },
+          tags: ['OctoSense', 'Rinx 1.3', 'Matrix', 'Splash', 'Python'],
+          links: [
+            { label: { zh: '作品主页', en: 'Project Site' }, url: 'https://codezzzsleep.github.io/OnCue/', primary: true },
+            { label: { zh: '官方获奖名单', en: 'Winners' }, url: 'https://create.gosim.org/agenticapp26/#winners' },
+            { label: { zh: 'B 站演示', en: 'Video' }, url: 'https://www.bilibili.com/video/BV18aWA6HECb' },
+            { label: { zh: 'GitHub 源码', en: 'GitHub' }, url: 'https://github.com/codezzzsleep/OnCue' }
+          ]
+        },
+        webdcc: {
+          id: 'webdcc',
+          kicker: 'ACT 03 · PERSONAL AGENT WORKSPACE',
+          badge: { zh: '开源持续迭代', en: 'Open Source', tone: 'blue' },
+          title: { zh: 'WebDCC', en: 'WebDCC' },
+          tagline: {
+            zh: '一个自托管网页工作台，平级驱动 DeepSeek Harness、Codex 与 Claude Code',
+            en: 'Self-hosted workspace driving DeepSeek Harness, Codex & Claude Code natively'
+          },
+          summary: {
+            zh: '从个人高频多 Agent 使用需求出发打造的统一网页端与 Android 3.1.0 客户端。不追加系统提示词、不篡改原生配置，通过 SQLite 事件存储与旁路轨迹记录完整保留三种原装 Agent 的能力与权限流程。',
+            en: 'Built from daily multi-agent needs: a self-hosted web UI and Android 3.1.0 client unifying DeepSeek Harness, Codex, and Claude Code with zero prompt injection, SQLite event logs, and native approval flows.'
+          },
+          image: 'assets/webdcc.jpg',
+          imageFit: 'cover',
+          highlights: {
+            zh: ['三栏响应式网页 UI + 并排停靠 + 文件编辑与 Diff 查看', 'DSH attach 模式自动发现并复用本机运行的 DeepSeek Harness 进程', 'SQLite 事件存储、WebSocket 断线续传与原生 Android 3.1.0 客户端'],
+            en: ['Three-pane responsive UI with side-by-side docking, file editor & diff viewer', 'DSH attach mode auto-discovers and reuses running local DeepSeek Harness processes', 'SQLite event store, WebSocket resume, and native Android 3.1.0 client']
+          },
+          evidence: {
+            zh: ['完整 SPEC 协议与持续推进的 M8 138 项双遍验收报告', 'TypeScript / React / Fastify 全栈开源，已发布 Android 3.1.0 APK'],
+            en: ['Formal SPEC protocol with tracked M8 138-item dual-pass acceptance suite', 'Full-stack TypeScript / React / Fastify + shipped Android 3.1.0 APK']
+          },
+          tags: ['TypeScript', 'React', 'Fastify', 'SQLite', 'Android'],
+          links: [
+            { label: { zh: 'GitHub 源码', en: 'GitHub' }, url: 'https://github.com/codezzzsleep/WebDCC', primary: true },
+            { label: { zh: 'Android Releases', en: 'Releases' }, url: 'https://github.com/codezzzsleep/WebDCC/releases' }
+          ]
+        },
+        beforestep: {
+          id: 'beforestep',
+          kicker: 'ACT 04 · EMBODIED SPATIAL SIMULATION',
+          badge: { zh: '全球 Top 50', en: 'Global Top 50', tone: 'emerald' },
+          title: { zh: 'BeforeStep · 先见一步', en: 'BeforeStep' },
+          tagline: {
+            zh: 'Aholo Lux3D 局部空间先验 + MuJoCo 多世界物理预演的轮腿机器人导航',
+            en: 'Lux3D 3D spatial priors + MuJoCo multi-world rehearsal for wheel-legged robots'
+          },
+          summary: {
+            zh: '在模拟月球南极的低角度日照与岩石遮挡下，轮腿机器人用 Lux3D 从单张图像建立对遮挡地形的假设，再用 MuJoCo 在不同地形假设下预演跨越动作。',
+            en: 'In a simulated lunar south-pole landscape, a wheel-legged robot uses Lux3D to infer hidden terrain from a single image and rehearses crossings in MuJoCo across several plausible 3D scenes.'
+          },
+          image: 'assets/beforestep.jpg',
+          imageFit: 'cover',
+          highlights: {
+            zh: ['Lux3D 局部空间假设接入 MuJoCo 多世界物理预演闭环', '验证 10 / 12 / 15 cm 低门槛下纯轮行受阻、轮腿复合成功跨越', '提供免安装的浏览器在线四站交互试玩与完整原片证据'],
+            en: ['Closes the loop between Lux3D priors and MuJoCo physics rehearsal', 'Benchmarks 10 / 12 / 15 cm thresholds where wheel-legged mode succeeds', 'Ships a browser-playable 4-station interactive demo with full evidence']
+          },
+          evidence: {
+            zh: ['Next Zenith 团队的「先见一步」入选群核科技 Aholo 全球 3D AI 黑客松 Top 50', '在线四站试玩页面、V5 Beta 项目报告与 B 站宣传视频完整公开', '主仓保留完整源码与实验脚本，展示资产独立解耦部署'],
+            en: ['Team Next Zenith’s BeforeStep was selected for the Global Top 50 at the Aholo 3D AI Hackathon', 'Live 4-station browser demo, V5 Beta report, and Bilibili showcase video', 'Full source and experimental scripts open-sourced on GitHub']
+          },
+          tags: ['Python', 'MuJoCo', 'Lux3D', 'Embodied AI'],
+          links: [
+            { label: { zh: '在线驾驶试玩', en: 'Play Demo' }, url: 'https://codezzzsleep.github.io/next-zenith-beforestep/play.html', primary: true },
+            {
+              label: { zh: '官方入选名单', en: 'Official Selection' },
+              url: 'https://www.aholo.cn/hackathon/top50',
+              event: { zh: '群核科技 Aholo 全球 3D AI 黑客松', en: 'Aholo Global 3D AI Hackathon' },
+              team: 'Next Zenith'
+            },
+            { label: { zh: 'B 站视频', en: 'Video' }, url: 'https://www.bilibili.com/video/BV1YZst6eEZk/' },
+            { label: { zh: 'GitHub 源码', en: 'GitHub' }, url: 'https://github.com/codezzzsleep/next-zenith-beforestep' }
+          ]
+        },
+        observer: {
+          id: 'observer',
+          kicker: 'ACT 04 · AI AGENT FOR SCIENCE',
+          badge: { zh: 'GOSIM 决赛第 6', en: 'Final 6th · 3rd Prize', tone: 'amber' },
+          title: { zh: 'Agentic Observer · 巡天值班智能体', en: 'Agentic Observer' },
+          tagline: {
+            zh: '每一次曝光交给数值规划，每一段日志交给大模型判断',
+            en: 'Pure-NumPy numerical planning paired with LLM judgment for astronomical surveys'
+          },
+          summary: {
+            zh: 'GOSIM 2026 Agentic Observer 决赛三等奖（cloudbrain 团队，隐藏任务卡 E–H 第 6 名，31,680 分）。在模拟光纤光谱巡天中统筹望远镜指向、光纤分配、曝光决策与仪器故障诊断。',
+            en: 'GOSIM 2026 3rd Prize / Final 6th (31,680 pts, cloudbrain team). Acts as a duty astronomer in simulated fiber-spectroscopy surveys—pairing pure-NumPy planning with LLM log & fault analysis.'
+          },
+          image: 'assets/observer.jpg',
+          imageFit: 'contain',
+          highlights: {
+            zh: ['纯 NumPy 数值规划承担高频指向、光纤分配与曝光时长决策', '大模型专司阅读天文公报、值班日志与仪器异常诊断', '内置 CPU/时长预算守卫与回退机制，每个改动经未见卡验证'],
+            en: ['Pure-NumPy planner handles high-frequency pointing, fiber assignment & exposure', 'LLM interprets astronomical bulletins, shift logs, and instrument faults', 'Strict CPU/wall-time budget guards with deterministic fallback']
+          },
+          evidence: {
+            zh: ['GOSIM 2026 决赛三等奖 · 隐藏榜单第 6 名（31,680 分）', '核心依赖仅 NumPy，完整开源最终提交与本地实验环境'],
+            en: ['GOSIM 2026 3rd Prize, 6th on final hidden leaderboard (31,680 pts)', 'NumPy-only runtime with open-sourced submission and evaluation lab']
+          },
+          tags: ['Python', 'NumPy', 'AI4Science', 'Planning'],
+          links: [
+            { label: { zh: '项目展示', en: 'Project Site' }, url: 'https://codezzzsleep.github.io/gosim26-agentic-observer/', primary: true },
+            { label: { zh: '官方决赛榜单', en: 'Leaderboard' }, url: 'https://create.gosim.org/survey26/platform/leaderboard/final-hidden' },
+            { label: { zh: 'GitHub 源码', en: 'GitHub' }, url: 'https://github.com/codezzzsleep/gosim26-agentic-observer' }
+          ]
+        }
+      };
+
+      let lang = 'zh';
+      let activeModalId = null;
+      let modalTrigger = null;
+      let modalVersion = 0;
+      let toastTimer = null;
+
+      const langToggle = document.getElementById('lang-toggle');
+      const modalEl = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const toastEl = document.getElementById('toast');
+
+      function badgeClass(tone) {
+        if (tone === 'amber') return 'bg-amber-50 text-amber-800 border border-amber-200/80';
+        if (tone === 'emerald') return 'bg-emerald-50 text-emerald-800 border border-emerald-200/80';
+        if (tone === 'blue') return 'bg-blue-50 text-cobalt border border-blue-200/80';
+        return 'bg-subtle text-muted border border-hairline';
+      }
+
+      function renderWideCard(w) {
+        const primary = w.links[0];
+        const selection = w.links.find(link => link.event);
+        const title = `<h4 class="mt-3.5 text-[22px] font-semibold text-ink group-hover:text-cobalt transition-colors">${w.title[lang]}</h4>`;
+        const heading = selection ? `
+          <p class="font-serif text-[32px] leading-snug text-ink">${w.badge[lang]}</p>
+          <p class="mt-1 text-[13.5px] leading-[1.7] text-muted">${selection.event[lang]} · ${selection.team}</p>
+          ${title}
+        ` : `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-wider text-faint">${w.kicker}</span>
+            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-medium ${badgeClass(w.badge.tone)}">${w.badge[lang]}</span>
+          </div>
+          ${title}
+          <p class="mt-1.5 text-[14px] font-medium text-ink/80">${w.tagline[lang]}</p>
+        `;
+        return `
+          <article data-open-modal="${w.id}" class="story-card group cursor-pointer overflow-hidden rounded-2xl border border-hairline bg-surface grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-hairline overflow-hidden bg-subtle">
+              <div class="aspect-[16/10] lg:aspect-auto lg:h-full w-full overflow-hidden">
+                <img src="${w.image}" alt="${w.title[lang]}" loading="lazy" class="story-img h-full w-full ${w.imageFit === 'contain' ? 'object-contain p-4 bg-subtle' : 'object-cover'}" />
+              </div>
+            </div>
+            <div class="lg:col-span-6 flex flex-col justify-between p-6 sm:p-7">
+              <div>
+                ${heading}
+                <p class="mt-2.5 text-[14px] leading-[1.75] text-muted">${w.summary[lang]}</p>
+                ${selection ? '' : `<div class="mt-4 flex flex-wrap gap-1.5">
+                  ${w.tags.map(t => `<span class="rounded-md bg-subtle px-2 py-0.5 font-mono text-[11px] text-muted">${t}</span>`).join('')}
+                </div>`}
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <button type="button" data-open-modal="${w.id}" aria-haspopup="dialog" aria-controls="project-modal" aria-label="${I18N[lang]['card.details']}: ${w.title[lang]}" class="text-left text-[13px] font-medium text-ink group-hover:text-cobalt transition-colors">${I18N[lang]['card.details']} →</button>
+                ${selection ? `<a href="${selection.url}" target="_blank" rel="noopener noreferrer" data-stop-prop class="text-[13px] font-medium text-cobalt hover:underline">${selection.label[lang]} <span aria-hidden="true">↗</span></a>` : ''}
+                <a href="${primary.url}" target="_blank" rel="noopener noreferrer" data-stop-prop class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas px-3 py-1 text-[12px] font-medium text-ink hover:border-ink/40 transition-colors">
+                  ${primary.label[lang]} ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCompactCard(w) {
+        const primary = w.links[0];
+        return `
+          <article data-open-modal="${w.id}" class="story-card group cursor-pointer flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface">
+            <div class="border-b border-hairline overflow-hidden bg-subtle">
+              <div class="aspect-[16/10] w-full overflow-hidden">
+                <img src="${w.image}" alt="${w.title[lang]}" loading="lazy" class="story-img h-full w-full ${w.imageFit === 'contain' ? 'object-contain p-3 bg-subtle' : 'object-cover'}" />
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[10.5px] uppercase tracking-wider text-faint">${w.kicker}</span>
+                  <span class="rounded-full px-2.5 py-0.5 text-[11px] font-medium ${badgeClass(w.badge.tone)}">${w.badge[lang]}</span>
+                </div>
+                <h4 class="mt-3 text-[20px] font-semibold tracking-tight text-ink group-hover:text-cobalt transition-colors">${w.title[lang]}</h4>
+                <p class="mt-1.5 text-[13.5px] leading-[1.65] text-muted">${w.tagline[lang]}</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${w.tags.slice(0, 4).map(t => `<span class="rounded-md bg-subtle px-2 py-0.5 font-mono text-[10.5px] text-muted">${t}</span>`).join('')}
+                </div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-2">
+                <button type="button" data-open-modal="${w.id}" aria-haspopup="dialog" aria-controls="project-modal" aria-label="${I18N[lang]['card.details']}: ${w.title[lang]}" class="text-left text-[12.5px] font-medium text-ink group-hover:text-cobalt transition-colors">${I18N[lang]['card.details']} →</button>
+                <a href="${primary.url}" target="_blank" rel="noopener noreferrer" data-stop-prop class="text-[12.5px] font-medium text-muted hover:text-ink transition-colors">
+                  ${primary.label[lang]} ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderSlots() {
+        document.getElementById('slot-act-1').innerHTML = renderWideCard(WORKS.mineru);
+        document.getElementById('slot-act-2').innerHTML = renderWideCard(WORKS.oncue);
+        document.getElementById('slot-act-3-webdcc').innerHTML = renderCompactCard(WORKS.webdcc);
+        document.getElementById('beforestep').innerHTML = renderWideCard(WORKS.beforestep);
+        document.getElementById('slot-act-4-observer').innerHTML = renderWideCard(WORKS.observer);
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
+        langToggle.setAttribute('aria-label', lang === 'zh' ? '切换为英文' : 'Switch to Chinese');
+        modalClose.setAttribute('aria-label', I18N[lang]['modal.close']);
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          const val = I18N[lang][key];
+          if (typeof val === 'string') el.innerHTML = val;
+        });
+        renderSlots();
+        if (activeModalId) populateModal(activeModalId);
+      }
+
+      function populateModal(id) {
+        const w = WORKS[id];
+        if (!w) return;
+        document.getElementById('modal-kicker').textContent = w.kicker;
+        const badgeEl = document.getElementById('modal-badge');
+        badgeEl.textContent = w.badge[lang];
+        badgeEl.className = `rounded-full px-2.5 py-0.5 text-[11px] font-medium ${badgeClass(w.badge.tone)}`;
+
+        const imgEl = document.getElementById('modal-img');
+        imgEl.src = w.image;
+        imgEl.alt = w.title[lang];
+
+        document.getElementById('modal-title').textContent = w.title[lang];
+        document.getElementById('modal-tagline').textContent = w.tagline[lang];
+        document.getElementById('modal-summary').textContent = w.summary[lang];
+
+        document.getElementById('modal-highlights').innerHTML = w.highlights[lang]
+          .map(item => `<li class="flex gap-2"><span class="text-cobalt mt-0.5">•</span><span>${item}</span></li>`).join('');
+        document.getElementById('modal-evidence').innerHTML = w.evidence[lang]
+          .map(item => `<li class="flex gap-2"><span class="text-emerald-700 mt-0.5">✓</span><span>${item}</span></li>`).join('');
+        document.getElementById('modal-tags').innerHTML = w.tags
+          .map(t => `<span class="rounded-md border border-hairline bg-canvas px-2.5 py-1 font-mono text-[11.5px] text-muted">${t}</span>`).join('');
+        document.getElementById('modal-links').innerHTML = w.links.map(l => {
+          const cls = l.primary
+            ? 'inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-white hover:bg-ink/85 transition-colors'
+            : 'inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 py-2 text-[13px] font-medium text-ink hover:border-ink/35 transition-colors';
+          return `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="${cls}">${l.label[lang]} ↗</a>`;
+        }).join('');
+      }
+
+      function openModal(id, trigger) {
+        if (!WORKS[id]) return;
+        activeModalId = id;
+        modalTrigger = trigger;
+        const version = ++modalVersion;
+        populateModal(id);
+        modalEl.hidden = false;
+        modalEl.inert = false;
+        modalEl.querySelector('.modal-panel').scrollTop = 0;
+        requestAnimationFrame(() => {
+          if (modalVersion === version) modalEl.classList.add('is-open');
+        });
+        document.body.style.overflow = 'hidden';
+        document.querySelector('header').inert = true;
+        document.querySelector('main').inert = true;
+        modalClose.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        const closingId = activeModalId;
+        const version = ++modalVersion;
+        activeModalId = null;
+        modalEl.classList.remove('is-open');
+        modalEl.inert = true;
+        document.body.style.overflow = '';
+        document.querySelector('header').inert = false;
+        document.querySelector('main').inert = false;
+        const trigger = modalTrigger && modalTrigger.isConnected
+          ? modalTrigger
+          : document.querySelector(`button[data-open-modal="${closingId}"]`);
+        if (trigger) trigger.focus({ preventScroll: true });
+        setTimeout(() => {
+          if (modalVersion === version) {
+            modalEl.hidden = true;
+            modalTrigger = null;
+          }
+        }, 200);
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
+      }
+
+      async function copyEmail() {
+        const email = 'codezzzsleep@gmail.com';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            throw new Error('fallback');
+          }
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch {}
+          finally { document.body.removeChild(ta); }
+          if (!copied) {
+            showToast(I18N[lang]['toast.copyFailed']);
+            return;
+          }
+        }
+        showToast(I18N[lang]['toast.copied']);
+      }
+
+      // Delegated modal open handlers
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-stop-prop]')) return;
+        const card = e.target.closest('[data-open-modal]');
+        if (card) {
+          const trigger = card.matches('button') ? card : card.querySelector('button[data-open-modal]');
+          openModal(card.getAttribute('data-open-modal'), trigger);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeModalId) {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (e.key !== 'Tab' || modalEl.hidden || !activeModalId) return;
+        const focusable = [...modalEl.querySelectorAll('button, a[href]')]
+          .filter(el => !el.disabled && el.getClientRects().length);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      langToggle.addEventListener('click', () => {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        applyLanguage();
+      });
+
+      document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', copyEmail));
+      modalClose.addEventListener('click', closeModal);
+      modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+
+      if ('IntersectionObserver' in window) {
+        const navLinks = [...document.querySelectorAll('.nav-link')];
+        const sectionIds = ['engineer-arc', 'act-4', 'research', 'connect'];
+        const visibleSections = new Set();
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) visibleSections.add(entry.target.id);
+            else visibleSections.delete(entry.target.id);
+          });
+          const current = sectionIds.filter(id => visibleSections.has(id)).pop();
+          navLinks.forEach(link => {
+            link.setAttribute('aria-current', String(link.getAttribute('href') === `#${current}`));
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sectionIds.forEach(id => {
+          const sec = document.getElementById(id);
+          if (sec) observer.observe(sec);
+        });
+      }
+
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
