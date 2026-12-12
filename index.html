@@ -2,35 +2,71 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1180px,90%);background:#f8f8f4;color:#172122;font:16px/1.7 Arial,"Microsoft YaHei",sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;border:0}a:hover,button:hover{color:#cd430e}nav,aside,footer,.links,header{display:flex;align-items:center;gap:28px;flex-wrap:wrap}nav{padding:22px 0;font-size:14px;border-bottom:1px solid #cccfc8}nav b{margin-right:auto;font-size:18px;letter-spacing:-.6px}i{display:inline-block;background:#ed5021;width:20px;height:19px;transform:skew(-22deg);margin:0 12px 0 4px;border-left:5px solid #172122;box-shadow:inset 3px 0 #f8f8f4}main{display:grid;grid-template-columns:45% 55%;align-items:center;padding:68px 0 54px}small,em,time{font:12px/1.5 monospace;letter-spacing:.6px}small{color:#ac370f}h1{font-size:clamp(88px,10vw,144px);letter-spacing:-.085em;line-height:1;margin:18px 0 22px -5px}h1 span{color:#ed5021}h2{font-size:clamp(24px,2vw,30px);line-height:1.35;margin:0;letter-spacing:-.04em}p{color:#515b59;max-width:440px;margin:16px 0 28px}.links{gap:21px;font-size:14px;font-weight:bold}.cta{background:#172122;color:white;padding:12px 22px;border-radius:5px}.cta:hover{background:#be3d12;color:white}figure{margin:0;position:relative}canvas{width:100%;display:block}figcaption{display:flex;justify-content:space-between;font:12px monospace;gap:8px;align-items:center}figcaption button{border-bottom:1px solid;padding:4px 0}aside{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid;padding:24px 0;gap:0}aside a{padding-left:10%;border-left:1px solid #c9cdc7}aside a:first-child{padding:0;border:0}strong{display:block;font-size:36px;letter-spacing:-1.5px;line-height:1.35}aside div{font-size:14px;color:#515b59}header{margin:80px 0 22px;justify-content:space-between}article{display:grid;grid-template-columns:7% 32% 1fr auto;align-items:baseline;border-top:1px solid #c6cbc6;padding:26px 0;gap:12px}article p{margin:0;max-width:510px;font-size:15px}article a{font-size:14px;font-weight:bold}h3{font-size:22px;letter-spacing:-.6px;margin:0}em{display:block;color:#586764;margin-top:6px}footer{margin-top:70px;padding:45px 0;border-top:1px solid;justify-content:space-between}footer a{font-size:clamp(19px,3.5vw,46px);letter-spacing:-.05em}time{color:#586764}
 @media(max-width:800px){nav{gap:14px;font-size:13px}nav b{font-size:16px}nav a:last-child{display:none}main{display:block;padding:40px 0 24px}figure{margin:16px auto 0;max-width:520px}aside{grid-template-columns:1fr;gap:12px}aside a{display:flex;align-items:center;justify-content:space-between;padding:0;border:none}strong{font-size:24px}aside div{font-size:12px}article{grid-template-columns:30px 1fr}article p,article a{grid-column:2}header{margin-top:52px}figcaption{font-size:10px}h1{font-size:90px}nav button{padding:0}}
+
+#map,.questions,.chapter{display:grid;gap:28px}#map{grid-template-columns:repeat(4,1fr);margin-bottom:42px}#map a{border-top:1px solid #aaa;padding:15px 0;font-weight:bold}.chapter{grid-template-columns:28% 1fr;border-top:1px solid #aeb5af;padding:56px 0;scroll-margin-top:10px}.rail{position:sticky;top:24px;align-self:start}.chapter p,.questions p{max-width:720px;line-height:1.95}.entry{border-top:1px solid #d3d6d1;padding:20px 0}.entry>a{font-weight:bold;font-size:20px}.entry p{margin:8px 0;font-size:15px}.prs a{font:13px monospace;margin-right:12px;color:#ab3910;white-space:nowrap}blockquote{margin:24px 0 0;border-left:3px solid #ed5021;padding:10px 18px;font-weight:bold;background:#efefe9}.questions{grid-template-columns:1fr 1fr}.questions section{border-top:1px solid;padding-top:22px}#research{margin-top:35px}
+@media(max-width:760px){#map{grid-template-columns:1fr 1fr;gap:10px}.chapter,.questions{grid-template-columns:1fr}.rail{position:static}.chapter{padding:32px 0;gap:16px}.rail h3{font-size:17px}.chapter h2{font-size:23px}nav{gap:10px}}
 </style>
-<nav><b><i></i>Ci Nie</b><a href="#work" data-en="Work">作品</a><a href="#oss" data-en="Open source">开源</a><a href="#contact" data-en="Contact">联系</a><button id="lang">EN</button><a href="https://github.com/codezzzsleep">GitHub ↗</a></nav>
-<main><section><small>AI AGENT SYSTEMS & RESEARCH</small><h1>Ci Nie<span>.</span></h1><h2 data-en="How can agents check before they act?">让智能体在行动前，先验证。</h2><p data-en="I build agents that trace data to its source, check messages before sending, and simulate a robot’s next step on unseen terrain.">我做 AI 智能体。提取数据时，让每个数字都能追溯到原文；发送消息前，核对事实；机器人迈步前，先在仿真里试走一遍。</p><div class="links"><a class="cta" href="#work" data-en="Selected work ↓">看代表作　↓</a><a href="mailto:codezzzsleep@gmail.com" data-en="Email me ↗">联系我 ↗</a></div></section>
+<nav><b><i></i>Ci Nie</b><a href="#work" data-en="Journey">工程主线</a><a href="#research" data-en="Research">研究</a><a href="#contact" data-en="Contact">联系</a><button id="lang">EN</button><a href="https://github.com/codezzzsleep">GitHub ↗</a></nav>
+<main><section><small>AI AGENT SYSTEMS & RESEARCH</small><h1>Ci Nie<span>.</span></h1><h2 data-en="From learning agents to the physical world">从学习型 Agent 到物理世界</h2><p data-en="I started with an agent that reads papers. To understand what happens when a task fails, I moved down into the OS runtime. Today I explore how agents plan observations and rehearse robot actions.">我从帮自己读论文的 Agent 做起，沿着一次任务的执行过程深入 Agentic OS，再把多个助手接进日常工作。现在，我把这些经验带到望远镜巡天和机器人的月面仿真里。</p><div class="links"><a class="cta" href="#work" data-en="Follow the journey ↓">沿着主线阅读　↓</a><a href="mailto:codezzzsleep@gmail.com" data-en="Email me ↗">联系我 ↗</a></div></section>
 <figure><canvas width="1400" height="910" aria-label="BeforeStep · Terrain study"></canvas><figcaption><span data-en="FIG. 01 / BeforeStep · Terrain study">FIG. 01 / BeforeStep · 地形示意</span><button id="path" data-en="Replay path ↻">重播路径 ↻</button></figcaption></figure></main>
-<aside><a href="https://codezzzsleep.github.io/OnCue/"><strong data-en="1st Prize">一等奖</strong><div>GOSIM 2026 · OnCue ↗</div></a><a href="https://www.aholo.cn/hackathon/top50"><strong>Top 50</strong><div>Aholo 3D AI · BeforeStep ↗</div></a><a href="#oss"><strong><span id="total">57</span> PRs</strong><div data-en="Merged · SoduWork + ANOLISA ↓">已合并 · SoduWork + ANOLISA ↓</div></a></aside>
-<header id="work"><h2 data-en="Selected work">代表作品</h2><small>01 / SELECTED WORK</small></header><section id="projects"></section>
-<header id="oss"><h2 data-en="Open source">开源贡献</h2><time id="stamp">GitHub · 2026-12-12</time></header><section id="repos"></section>
-<header><h2 data-en="Research questions">研究问题</h2><small>03 / RESEARCH</small></header><section id="research"></section>
+<aside><a href="https://codezzzsleep.github.io/OnCue/"><strong data-en="1st Prize">一等奖</strong><div>GOSIM 2026 · OnCue ↗</div></a><a href="https://www.aholo.cn/hackathon/top50"><strong>Top 50</strong><div>Aholo 3D AI · BeforeStep ↗</div></a><a href="#act-2"><strong><span id="total">57</span> PRs</strong><div data-en="Merged · SoduWork + ANOLISA ↓">已合并 · SoduWork + ANOLISA ↓</div></a></aside>
+<header id="work"><h2 data-en="Engineering journey">AI Agent 工程主线</h2><time id="stamp"></time></header>
+<div id="map"></div><div id="arc"></div>
+<header id="research"><h2 data-en="Research questions">我在研究的问题</h2><small>TRACK II / RESEARCH</small></header>
+<div class="questions"><section><h3>AI for Science × Robotics</h3><p data-en="If several terrain models fit the same image, how should a robot decide whether to proceed or gather another observation?">如果多种地形都符合眼前的图像，机器人该如何判断什么时候可以继续走，什么时候值得停下来再看一眼？</p><a href="#act-4" data-en="Back to BeforeStep ↑">回看 BeforeStep ↑</a></section>
+<section><h3>Voice-first OS · 2026 → 2027</h3><p data-en="Next I want to prototype a wearable interface. If I say “that one”, how can gaze and spatial context resolve the reference, and when should the agent ask me to confirm?">接下来我想在可穿戴设备上验证一个场景。当我说“那个”的时候，系统能否结合视线和空间位置判断我指的是什么？什么时候它应该开口向我确认？</p></section></div>
 <footer id="contact"><h2 data-en="Get in touch">聊聊你的想法</h2><a href="mailto:codezzzsleep@gmail.com">codezzzsleep@gmail.com ↗</a><a href="#top">↑</a></footer>
 <script>
 const $=x=>document.getElementById(x),home='https://codezzzsleep.github.io/',git='https://github.com/',user='codezzzsleep/',rp=['mdiri-ai/SoduWork','agentic-os-org/ANOLISA'],filter='is:pr author:codezzzsleep is:merged',pr=i=>git+rp[i]+'/pulls?q='+encodeURIComponent(filter)
 let en=false,nums=[44,13,20],date='2026-12-12'
-function drawRows(id,rows){$(id).innerHTML=rows.map(([name,tag,cn,eng,url,label,el],i)=>'<article><small>0'+(i+1)+'</small><div><h3>'+name+'</h3><em>'+tag+'</em></div><p>'+(en?eng:cn)+'</p>'+(url?'<a href="'+url+'">'+(en?el:label)+' ↗</a>':'')+'</article>').join('')}
+const stages=[
+['Learning Agents','学习与文档','Learning & documents',
+'读完一篇论文，能把每个数字指回原文吗？','Can I trace every number back to the paper?',
+'我从学习时最常遇到的问题开始。整理一组论文，最花时间的往往是回头确认：这个数字出自哪张表，原文说的又是哪种条件？我把任务拆成找资料、按需解析、校验和交付，开始学习怎样给模型搭一套能发现错误、从失败中恢复的 Harness。',
+'I started with a problem I kept running into while studying. Which table did this number come from, and under what conditions? Building a harness meant deciding when to retrieve a document, how to check an extraction and where to resume after a failure.',
+[
+['MinerU Data Agent','MDIC 2026 · 三等奖 / 3rd Prize','在 YCYC 团队，我用 MinerU 按需解析文档，把数据、出处和资料包一起交付。参赛版本通过了 180 项自动化测试。','With team YCYC, I built a pipeline that returns data alongside its sources. The competition build passed 180 automated tests.',home+'mineru-data-agent/'],
+['research-ppt-skill','★ '+nums[2]+' · GitHub','同样的溯源方法也用在组会上。模型组织论文内容，代码负责排版，数字账本让读者能从可编辑的幻灯片查回论文。','I use the same idea for lab meetings. The model organizes the paper, code lays out editable slides, and a ledger links numbers back to the source.',git+user+'research-ppt-skill']],
+'文档交出去还能复核。换成一条即将发进群里的消息，谁来决定它能不能发？','A document can be reviewed later. Who gets the final say before a message reaches a group chat?'],
+['Agentic OS','应用与运行时','Apps & runtime',
+'从一条群消息，往下看到操作系统。','From a group message down to the runtime.',
+'我在 OctoSense 的 Rinx 宿主上做 OnCue，把起草、核对、发送交给三个不同的角色。沿着这条分工往下看，还有一层问题：如果写入失败，或者任务被打断，上层应用凭什么知道刚才到底发生了什么？这也是我在 ANOLISA 里关注的问题。',
+'Building OnCue on Rinx meant assigning drafting, checking and sending to different actors. That raised a runtime question. If a write fails or a task is interrupted, how does the application know what actually happened? I worked on that boundary in ANOLISA.',
+[
+['OnCue · 群聊试映室','GOSIM 2026 · 一等奖 / 1st Prize','模型先给出三种说法，程序核对事实，人确认后才发送。项目获深圳 GOSIM 智能体应用决赛第一名及 MiniMax 意创万象大奖。','The model drafts three versions, code checks facts, and the user approves sending. OnCue won the GOSIM Shenzhen Agentic App final and the MiniMax award.',home+'OnCue/'],
+['ANOLISA',nums[1]+' merged PRs','我参与了 memory、skillfs、sight 等模块的修复，包括保留记忆编辑失败的结果、修正索引扫描，以及处理中断后的恢复。','I contributed fixes across memory, skillfs and sight, including failed edit outcomes, index scans and interruption recovery.',pr(1),[11038,11015,10993,10908],1]],
+'一次操作的结果可以查清了。明天换一个会话，甚至换一个 Agent，工作还能接得上吗？','What happens when I return tomorrow in another session, or switch to a different agent?'],
+['Personal Agent','个人工作台与开源共建','Workspace & open source',
+'让多个 Agent 接着昨天的工作往下做。','Picking up yesterday’s work across agents.',
+'我日常会在几个编程助手和多个项目之间切换。我想保留每个工具原来的操作方式，又希望下次打开时能分清：哪些是上次留下的记录，哪些是现在还在运行的任务。这个问题把个人工作台、项目记忆和社区里的会话隔离问题串到了一起。',
+'I switch between coding assistants and projects. I want each tool’s native interface, but I also need to distinguish yesterday’s notes from jobs still running today. That connects my workspace and project memory tools to session isolation in shared runtimes.',
+[
+['WebDCC','TypeScript · React · Fastify · SQLite','我把 DeepSeek Harness、Codex 和 Claude Code 放进同一个自托管网页，保留各自的原生交互。','I brought DeepSeek Harness, Codex and Claude Code into a self-hosted workspace while preserving their native interactions.',git+user+'WebDCC'],
+['Project Memory Skill','Cross-session memory','我把个人偏好、项目索引和记忆分开。恢复时只加载选中的项目，再用 Git、进程和已有作业核对进度。','I separate preferences, project indexes and memories, then check Git, processes and jobs before resuming the selected project.',git+user+'project-memory-skill'],
+['SoduWork',nums[0]+' merged PRs','作为外部贡献者，我参与修复了离线权限回归、队列会话隔离、执行记录不一致和桌面端环境问题。','As an external contributor I worked on permission regressions, queue isolation, execution metadata and desktop environments.',pr(0),[1565,1528,1482,1396],0]],
+'在电脑上，我能查 Git 和进程来确认现状。面对一块挡住视线的月岩，机器人又能查什么？','On a computer I can inspect Git and running processes. What can a robot check when a rock blocks its view?'],
+['Agents for Science & Robotics','科学与物理世界','Science & robotics',
+'看不见的地方，先在仿真里走一遍。','Rehearse the unseen terrain in simulation.',
+'把 Agent 用到科学观测和具身任务后，我开始区分两类问题。望远镜下一次往哪儿指，可以交给数值规划；岩石背后是什么地形，单张图像却给不出唯一答案。前者要算出计划，后者要带着几种可能去试。',
+'In science and robotics I encountered two kinds of decisions. A numerical planner can schedule the next telescope pointing. A single image cannot uniquely determine what lies behind a rock, so we have to test several possibilities.',
+[
+['Agentic Observer','GOSIM 2026 · 三等奖 / 3rd Prize','在 cloudbrain 团队，我们用数值规划安排模拟巡天的指向、光纤分配和曝光，让大模型读日志诊断故障。隐藏任务 E–H 得分 31,680，排名第 6。','Team cloudbrain used numerical planning for telescope pointings, fiber allocation and exposures, and a language model for log diagnosis. We ranked sixth on hidden tasks E–H with 31,680 points.',home+'gosim26-agentic-observer/'],
+['BeforeStep · 先见一步','Aholo 3D AI · Global Top 50','在 Next Zenith 团队，我们模拟月球南极的低角度日照。Lux3D 从单张图像提出多种被遮挡地形的假设，轮腿机器人再用 MuJoCo 分别预演跨越动作。','Team Next Zenith simulated low-angle sunlight at the lunar south pole. Lux3D proposed terrain hypotheses from one view, then a wheeled-legged robot rehearsed crossings in MuJoCo.',home+'next-zenith-beforestep/play.html']],
+'如果智能体能感知周围的空间，人又该怎样把意图告诉它？','If agents can sense the space around us, how should we communicate intent?']]
 function render(){
 document.documentElement.lang=en?'en':'zh-CN';$('lang').textContent=en?'中文':'EN'
 document.querySelectorAll('[data-en]').forEach(x=>{x.dataset.cn??=x.textContent;x.textContent=en?x.dataset.en:x.dataset.cn})
 $('total').textContent=nums[0]+nums[1];$('stamp').textContent='GitHub · '+date
-drawRows('projects',[
-['BeforeStep','Lux3D / MuJoCo','月面岩石背后是什么地形？从单张图像构建多种假设，让轮腿机器人逐一试走，再选择跨越动作。','Build plausible terrain behind a lunar rock from one image, then test a wheeled robot’s next move in simulation.',home+'next-zenith-beforestep/play.html','在线驾驶','Drive it'],
-['OnCue','GOSIM 2026 · 1st Prize','群聊里一句难开口的话，先试三种说法。模型起草，程序核对事实，最后由你决定是否发送。','Try three versions of a difficult message. The model drafts, code checks facts, and you decide what to send.',home+'OnCue/','看演示','Explore'],
-['Agentic Observer','GOSIM 2026 · 3rd Prize','模拟望远镜值班。数值规划负责指向、光纤分配和曝光，大模型从日志里找故障线索。','Plan telescope pointings, fiber allocations and exposures numerically. Use a language model to diagnose faults from logs.',home+'gosim26-agentic-observer/','看方案','Explore'],
-['MinerU Data Agent','MDIC 2026 · 3rd Prize','按需解析复杂文档，把提取的数据和原文位置一起交付，方便逐条复核。','Parse complex documents on demand and return source locations alongside each extracted value.',home+'mineru-data-agent/','看项目','Explore'],
-['WebDCC','TypeScript / React / Fastify','在同一个自托管网页里使用 DeepSeek Harness、Codex 和 Claude Code，保留各自的原生交互。','Run DeepSeek Harness, Codex and Claude Code in one self-hosted workspace with their native interactions.',git+user+'WebDCC','看源码','Source']])
-drawRows('repos',[
-['SoduWork',nums[0]+' merged PRs','修复离线权限回归、队列会话隔离和执行记录不一致的问题。','Fixed offline permission regressions, queue isolation and execution metadata inconsistencies.',pr(0),'合并记录','Merged PRs'],
-['ANOLISA',nums[1]+' merged PRs','处理记忆写入失败、索引扫描和任务中断后的状态恢复。','Worked on failed memory edits, index scans and state recovery after interruptions.',pr(1),'合并记录','Merged PRs'],
-['research-ppt-skill','★ '+nums[2],'从论文 PDF 生成可编辑的组会幻灯片，保留数字与原文的对应关系。','Turn papers into editable lab slides with traceable numbers.',git+user+'research-ppt-skill','看源码','Source'],
-['Project Memory','Agent Skill','让智能体跨会话恢复多个项目的工作进度。','Resume work across projects and agent sessions.',git+user+'project-memory-skill','看源码','Source']])
-drawRows('research',[['AI for Science','Embodied intelligence','面对被遮挡的地形，如何用物理仿真排除不可靠的路线？','How can simulation rule out unreliable routes across partially observed terrain?'],['Voice-first OS','Spatial computing','当可穿戴设备知道你在哪里、看向哪里，哪些指令可以不用说出口？','When a wearable knows where you are and where you look, what can you leave unsaid?']])}
+const pick=(a,b)=>en?b:a
+stages[0][7][1][1]='★ '+nums[2]+' · GitHub'
+stages[1][7][1][1]=nums[1]+' merged PRs'
+stages[2][7][2][1]=nums[0]+' merged PRs'
+$('map').innerHTML=stages.map((s,i)=>'<a href="#act-'+(i+1)+'"><small>ACT 0'+(i+1)+'</small><br>'+pick(s[1],s[2])+' ↓</a>').join('')
+$('arc').innerHTML=stages.map(([label,cn,eng,q,qe,p,pe,rows,t,te],i)=>
+`<section class="chapter" id="act-${i+1}"><div class="rail"><small>ACT 0${i+1}</small><h3>${label}</h3></div><div><h2>${pick(q,qe)}</h2><p>${pick(p,pe)}</p>
+${rows.map(([name,tag,z,e,url,ids,repo])=>`<section class="entry"><a href="${url}">${name} ↗</a><em>${tag}</em><p>${pick(z,e)}</p>${ids?'<div class="prs">'+ids.map(n=>'<a href="'+git+rp[repo]+'/pull/'+n+'">#'+n+' ↗</a>').join(' ')+'</div>':''}</section>`).join('')}
+<blockquote>↳　${pick(t,te)}</blockquote></div></section>`).join('')
+}
 $('lang').onclick=()=>{en=!en;render()};render()
 async function get(s){let r=await fetch('https://api.github.com/'+s,{signal:AbortSignal.timeout(7000)});if(!r.ok)throw Error();return r.json()}
 Promise.all([...rp.map(x=>get('search/issues?per_page=1&q='+encodeURIComponent(filter+' repo:'+x)).then(v=>v.incomplete_results?null:v.total_count)),get('repos/'+user+'research-ppt-skill').then(v=>v.stargazers_count)]).then(a=>{if(a.every(Number.isSafeInteger)){nums=a;date=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});render()}}).catch(()=>{})
